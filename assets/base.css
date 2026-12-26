@@ -1,0 +1,289 @@
+/*
+  SETZ: base compartilhada das landing pages. Leia antes de montar uma página.
+
+  CABEÇALHO DA PÁGINA
+    <html lang="pt-BR" data-tema="escuro" data-raiz="../">
+    <link rel="stylesheet" href="../assets/base.css">
+    <script src="../assets/config.js" defer></script>
+    <script src="../assets/site.js" defer></script>
+
+  TEMAS: data-tema="escuro" ou "claro" em <html> ou em qualquer seção (já pinta fundo e letra).
+    --fundo --superficie --texto --texto-2 --borda --borda-campo --primaria --primaria-hover --sobre-primaria --foco
+    Use --primaria também como cor de destaque: Lime no escuro, Electric no claro.
+
+  CORES DA MARCA: --setz-carbon --setz-mist --setz-lime --setz-electric --setz-violet --setz-steel
+
+  TEXTO: .t-campanha 48/52 (32/38 no celular), .t-titulo 32/40, .t-secao 24/32, .t-destaque 20/28,
+    .t-corpo 16/24, .t-apoio 14/20, .t-nota 12/16. Cor secundária: .t-suave.
+    Variáveis: --t-<nome> (tamanho) e --l-<nome> (altura da linha).
+
+  ESPAÇO: --e-4 --e-8 --e-12 --e-16 --e-24 --e-32 --e-48 --e-64
+  CANTOS: --canto (8, botões e campos) e --canto-cartao (12, cartões)
+  TEMPO:  --tempo (200 ms) e --curva
+
+  PEÇAS
+    .contem        largura até 1280 px com margem lateral
+    .btn + .btn-primario | .btn-secundario | .btn-fantasma   (44 px de altura)
+    .so-leitor     só para leitor de tela
+    .pergunta      <details class="pergunta"><summary>Pergunta</summary><div>Resposta</div></details>
+    .campo         rótulo + campo + .campo-erro (usado no formulário de demonstração)
+    [data-revelar] entra em 200 ms ao aparecer na tela. Sem JavaScript, o conteúdo fica visível.
+
+  O formulário (dialog#setz-demo) é criado por site.js. Não escreva outro na página.
+  Os atributos de comportamento estão no topo de site.js.
+*/
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/InterVariable-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Tokens fixos */
+:root {
+  --setz-carbon: #101114;
+  --setz-mist: #EEF0F2;
+  --setz-lime: #C6F04A;
+  --setz-electric: #2547E8;
+  --setz-violet: #5F31C4;
+  --setz-steel: #55606D;
+
+  --t-campanha: 3rem;      --l-campanha: 3.25rem;
+  --t-titulo: 2rem;        --l-titulo: 2.5rem;
+  --t-secao: 1.5rem;       --l-secao: 2rem;
+  --t-destaque: 1.25rem;   --l-destaque: 1.75rem;
+  --t-corpo: 1rem;         --l-corpo: 1.5rem;
+  --t-apoio: .875rem;      --l-apoio: 1.25rem;
+  --t-nota: .75rem;        --l-nota: 1rem;
+
+  --e-4: 4px;   --e-8: 8px;   --e-12: 12px; --e-16: 16px;
+  --e-24: 24px; --e-32: 32px; --e-48: 48px; --e-64: 64px;
+
+  --canto: 8px;
+  --canto-cartao: 12px;
+  --tempo: 200ms;
+  --curva: cubic-bezier(.2, 0, 0, 1);
+}
+@media (max-width: 640px) {
+  :root { --t-campanha: 2rem; --l-campanha: 2.375rem; }
+}
+
+/* Temas. Sem atributo, vale o escuro. */
+:root,
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: var(--setz-carbon);
+  --superficie: #1B1D22;
+  --texto: var(--setz-mist);
+  --texto-2: #B8BEC8;
+  --borda: #2E3138;
+  --borda-campo: #7A828E;
+  --primaria: var(--setz-lime);
+  --primaria-hover: #D5F675;
+  --sobre-primaria: var(--setz-carbon);
+  --foco: var(--setz-lime);
+}
+[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: var(--setz-mist);
+  --superficie: #FFFFFF;
+  --texto: var(--setz-carbon);
+  --texto-2: var(--setz-steel);
+  --borda: #D2D6DB;
+  --borda-campo: var(--setz-steel);
+  --primaria: var(--setz-electric);
+  --primaria-hover: #1C39C2;
+  --sobre-primaria: var(--setz-mist);
+  --foco: var(--setz-electric);
+}
+[data-tema] { background-color: var(--fundo); color: var(--texto); }
+
+/* Reset enxuto */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--t-corpo);
+  line-height: var(--l-corpo);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { display: block; max-width: 100%; }
+img, video { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4 { font-size: inherit; line-height: inherit; font-weight: 600; text-wrap: balance; }
+p, li, dd { overflow-wrap: break-word; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+
+/* Texto */
+.t-campanha { font-size: var(--t-campanha); line-height: var(--l-campanha); font-weight: 700; letter-spacing: -.03em; }
+.t-titulo   { font-size: var(--t-titulo);   line-height: var(--l-titulo);   font-weight: 700; letter-spacing: -.02em; }
+.t-secao    { font-size: var(--t-secao);    line-height: var(--l-secao);    font-weight: 600; letter-spacing: -.015em; }
+.t-destaque { font-size: var(--t-destaque); line-height: var(--l-destaque); letter-spacing: -.01em; }
+.t-corpo    { font-size: var(--t-corpo);    line-height: var(--l-corpo); }
+.t-apoio    { font-size: var(--t-apoio);    line-height: var(--l-apoio); }
+.t-nota     { font-size: var(--t-nota);     line-height: var(--l-nota); }
+.t-suave    { color: var(--texto-2); }
+
+/* Estrutura */
+.contem {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 5vw, 24px);
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-8);
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--canto);
+  font-size: var(--t-corpo);
+  line-height: var(--l-corpo);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--tempo) var(--curva), border-color var(--tempo) var(--curva);
+}
+.btn-primario { background-color: var(--primaria); color: var(--sobre-primaria); }
+.btn-secundario { border-color: var(--borda-campo); color: var(--texto); }
+.btn-fantasma { padding-inline: var(--e-12); color: var(--texto); }
+.btn[aria-disabled="true"] { opacity: .6; cursor: progress; }
+@media (hover: hover) {
+  .btn-primario:hover { background-color: var(--primaria-hover); }
+  .btn-secundario:hover { border-color: var(--texto); }
+  .btn-fantasma:hover { text-decoration: underline; }
+}
+
+/* Perguntas */
+.pergunta { border-bottom: 1px solid var(--borda); }
+.pergunta > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-24);
+  min-height: 44px;
+  padding-block: var(--e-16);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.pergunta > summary::-webkit-details-marker { display: none; }
+.pergunta > summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: var(--e-4);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--tempo) var(--curva);
+}
+.pergunta[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.pergunta > :not(summary) { max-width: 72ch; padding-bottom: var(--e-24); color: var(--texto-2); }
+
+/* Campos. O erro se mostra por texto e borda grossa, sem depender de cor. */
+.campo { display: grid; gap: var(--e-4); }
+.campo > label { font-size: var(--t-apoio); line-height: var(--l-apoio); font-weight: 600; }
+.campo > input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px var(--e-12);
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--canto);
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-size: var(--t-corpo);
+}
+.campo > input[aria-invalid="true"] { border-color: var(--texto); box-shadow: inset 0 0 0 1px var(--texto); }
+.campo-erro { font-size: var(--t-apoio); line-height: var(--l-apoio); font-weight: 600; }
+.campo-erro:empty { display: none; }
+.campo-aceite { display: grid; gap: var(--e-4); }
+.campo-aceite > label {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: var(--e-12);
+  font-size: var(--t-apoio);
+  line-height: var(--l-apoio);
+}
+.campo-aceite input { width: 20px; height: 20px; accent-color: var(--primaria); }
+
+/* Formulário de demonstração (única sombra permitida) */
+.demo {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: var(--e-24);
+  overflow-y: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--canto-cartao);
+  background-color: var(--superficie);
+  color: var(--texto);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .4);
+}
+.demo::backdrop { background-color: rgb(16 17 20 / .72); }
+html:has(.demo[open]) { overflow: hidden; }
+.demo[open] { animation: demo-entra var(--tempo) var(--curva); }
+@keyframes demo-entra { from { opacity: 0; transform: translateY(8px); } }
+.demo-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--e-16); margin-bottom: var(--e-8); }
+.demo-fechar { margin: -6px -12px 0 0; }
+.demo form { display: grid; gap: var(--e-16); margin-top: var(--e-24); }
+.demo-situacao { font-weight: 600; }
+.demo-situacao:not(:empty) { margin-top: var(--e-16); }
+.demo-situacao:focus { outline: none; }
+.demo-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Revelar ao rolar. .com-js entra por site.js, só quando há suporte e o movimento está liberado. */
+.com-js [data-revelar] { opacity: 0; transform: translateY(12px); }
+.com-js [data-revelar].revelado {
+  opacity: 1;
+  transform: none;
+  transition: opacity 200ms var(--curva), transform 200ms var(--curva);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  .com-js [data-revelar] { opacity: 1; transform: none; }
+}
+@media print {
+  .com-js [data-revelar] { opacity: 1; transform: none; }
+}

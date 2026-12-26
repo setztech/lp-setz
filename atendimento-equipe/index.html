@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atendimento em equipe no mesmo WhatsApp | SETZ</title>
+  <meta name="description" content="A equipe atende pelo mesmo número de WhatsApp e cada conversa mostra o responsável. Assuma, transfira, deixe nota interna e distribua por filas.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <meta name="theme-color" content="#101114">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/ui.css">
+  <link rel="stylesheet" href="../assets/cinema.css">
+  <link rel="stylesheet" href="pagina.css">
+  <script src="../assets/vendor/gsap.min.js" defer></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/SplitText.min.js" defer></script>
+  <script src="../assets/vendor/CustomEase.min.js" defer></script>
+  <script src="../assets/vendor/lenis.min.js" defer></script>
+  <script src="../assets/config.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/motions.js" defer></script>
+  <script src="../assets/cinema.js" defer></script>
+  <script src="pagina.js" defer></script>
+</head>
+<body data-cine-abertura data-cine-progresso data-cine-grao>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ui-i-assumir" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="ui-i-transferir" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M19 8v6M22 11h-6"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="ui-i-pausar" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="ui-i-devolver" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="ui-i-fontes" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
+    <symbol id="ui-i-visto" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="ui-i-pessoa" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="ui-i-clipe" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="ui-i-enviar" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+    <symbol id="ui-i-cadeado" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="ui-i-mensagem" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  </svg>
+  <header class="nav" data-nav data-cine-nav>
+    <a class="nav-logo" href="#topo"><img src="../assets/logos/SETZ_Logo_Principal_Mist-Lime_v1.2.svg" alt="SETZ" width="132" height="28"></a>
+    <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <nav aria-label="Seções da página">
+        <a href="#gestos">Os cinco gestos</a>
+        <a href="#filas">Filas</a>
+        <a href="#antes">Antes de contratar</a>
+        <a href="#planos">Planos</a>
+        <a href="#perguntas">Perguntas</a>
+      </nav>
+      <a data-entrar href="https://setz-principal.vercel.app">Entrar</a>
+      <button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="heroi cine-cena" id="topo">
+      <div class="heroi-luz" data-cine="luz" aria-hidden="true"></div>
+      <div class="contem heroi-grade">
+        <div class="heroi-texto">
+          <h1><span data-cine="texto">Cinco pessoas no mesmo WhatsApp.</span> <span class="lime" data-cine="texto" data-cine-atraso="900">Agora dá para saber quem respondeu.</span></h1>
+          <p data-cine="surgir" data-cine-atraso="450">No celular compartilhado, toda resposta sai como “Você”. No SETZ, a equipe atende pelo mesmo número e cada conversa mostra o nome de quem cuida dela.</p>
+          <div class="botoes" data-cine="cascata" data-cine-atraso="600"><button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button><a class="btn btn-secundario" href="#gestos">Ver os cinco gestos</a><a class="btn btn-secundario" data-whatsapp hidden><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-mensagem"/></svg> Falar no WhatsApp</a></div>
+        </div>
+        <figure class="lista">
+          <ol class="lista-linhas" data-cine="flutuar" data-cine-prof="10" aria-label="Cinco conversas, cada uma com o nome de quem respondeu">
+          <li class="linha"><div class="linha-corpo"><span class="linha-de">(00) 90000-0101</span><span class="linha-hora">09:12</span><span class="linha-fala"><span class="autor"><span class="autor-antes" aria-hidden="true">Você</span><strong>Ana</strong></span>Pode vir buscar hoje, até as 18h.</span></div></li>
+          <li class="linha"><div class="linha-corpo"><span class="linha-de">(00) 90000-0144</span><span class="linha-hora">09:15</span><span class="linha-fala"><span class="autor"><span class="autor-antes" aria-hidden="true">Você</span><strong>Caio</strong></span>Mandei o orçamento no seu e-mail.</span></div></li>
+          <li class="linha"><div class="linha-corpo"><span class="linha-de">(00) 90000-0177</span><span class="linha-hora">09:16</span><span class="linha-fala"><span class="autor"><span class="autor-antes" aria-hidden="true">Você</span><strong>Nina</strong></span>A segunda via já está com você.</span></div></li>
+          <li class="linha"><div class="linha-corpo"><span class="linha-de">(00) 90000-0123</span><span class="linha-hora">09:21</span><span class="linha-fala"><span class="autor"><span class="autor-antes" aria-hidden="true">Você</span><strong>Rui</strong></span>Chegou a peça que faltava.</span></div></li>
+          <li class="linha"><div class="linha-corpo"><span class="linha-de">(00) 90000-0190</span><span class="linha-hora">09:24</span><span class="linha-fala"><span class="autor"><span class="autor-antes" aria-hidden="true">Você</span><strong>Lia</strong></span>Marquei a visita para quinta.</span></div></li>
+          </ol>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sinais" aria-labelledby="sinais-titulo">
+      <h2 class="contem" id="sinais-titulo" data-cine="surgir">Bata o olho e saiba em que pé está cada conversa.</h2>
+      <div data-cine="faixa" data-cine-duracao="36"><ul class="cine-faixa-lista"><li class="sinal sinal--ia">IA atendendo</li><li class="sinal sinal--aguardando">Aguardando uma pessoa</li><li class="sinal sinal--pessoa">Com Ana</li><li class="sinal sinal--gesto">/horario</li><li class="sinal sinal--pessoa">Transferida para Financeiro</li><li class="sinal sinal--nota">Nota interna</li><li class="sinal sinal--gesto">@Rui</li><li class="sinal sinal--encerrada">Encerrada</li></ul></div>
+    </section>
+
+    <section class="gestos" id="gestos" data-tema="claro" data-cine="cortina">
+      <div class="contem">
+        <h2 class="titulo" data-cine="texto">Cinco gestos resolvem o “quem pega essa?”</h2>
+        <div data-abas>
+          <div class="segmento" role="tablist" aria-label="Gestos da conversa"><button type="button" role="tab" aria-controls="gesto-1" aria-selected="true">Assumir</button><button type="button" role="tab" aria-controls="gesto-2" aria-selected="false">Transferir</button><button type="button" role="tab" aria-controls="gesto-3" aria-selected="false">Nota interna</button><button type="button" role="tab" aria-controls="gesto-4" aria-selected="false">Resposta pronta</button><button type="button" role="tab" aria-controls="gesto-5" aria-selected="false">Devolver</button></div>
+          <div class="painel" role="tabpanel" id="gesto-1">
+            <figure class="ui-figura painel-tela">
+<div class="tela-3d" data-cine="inclinar" data-cine-graus="4"><div class="tela-corte" data-olho="8% 15%">
+              <div class="ui-conversa gesto" data-motion="conversa" data-motion-repetir>
+                <div class="ui-conversa-topo">
+                  <span class="ui-avatar ui-avatar--violet">B</span>
+                  <div class="ui-conversa-quem"><p class="ui-conversa-nome">Beto</p><p class="ui-conversa-dados">(00) 90000-0101 <span class="ui-estado" data-estado="ia">IA atendendo</span></p></div>
+                  <div class="ui-conversa-acoes"><span class="antes"><span class="ui-botao ui-botao--principal alvo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-assumir"/></svg> Assumir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pausar"/></svg> Pausar IA</span></span><span class="depois"><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-devolver"/></svg> Devolver para a IA</span></span></div>
+                  <p class="dono"><span class="antes">Sem responsável</span><span class="depois">Responsável: <strong>Ana</strong></span></p>
+                </div>
+                <div class="ui-mensagens">
+                  <p class="ui-balao ui-balao--cliente" data-passo>Oi! Quero o salão para 40 pessoas em março.<span class="ui-balao-rodape">14:04</span></p>
+                  <p class="ui-balao ui-balao--ia" data-passo>Olá, Beto. Sou a assistente virtual. O salão recebe 40 pessoas, sim. A reserva da data é feita pela equipe.<span class="ui-balao-rodape"><span class="ui-fontes"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-fontes"/></svg> fontes</span> 14:04 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                  <p class="ui-balao ui-balao--cliente" data-passo>Então prefiro falar com alguém.<span class="ui-balao-rodape">14:06</span></p>
+                  <p class="ui-sistema prepara" data-passo data-estado="aguardando"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg> IA pediu ajuda da equipe, 14:06</p>
+                  <p class="ui-sistema vira" data-passo data-estado="pessoa" data-espera="1700"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-assumir"/></svg> Ana assumiu o atendimento, 14:07</p>
+                  <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Ana</span>Beto, aqui é a Ana. Tenho dois sábados livres em março. Quer ver?<span class="ui-balao-rodape">14:07 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                </div>
+                <div class="ui-campo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-clipe"/></svg><span class="ui-campo-texto eh-dica">Mensagem ou / para atalhos</span><span class="ui-campo-enviar"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-enviar"/></svg></span></div>
+              </div>
+              </div></div>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+            <div class="painel-texto">
+              <p class="painel-conta" data-abas-contador>01 / 05</p>
+              <h3>Assumir</h3>
+              <p class="painel-resumo">O cliente quer falar com gente. Você aperta um botão, a IA para de responder e a conversa passa a ter o seu nome.</p>
+              <dl class="virada"><div><dt>Antes</dt><dd>IA atendendo</dd></div><div><dt>Depois</dt><dd>Com Ana</dd></div></dl>
+            </div>
+          </div>
+          <div class="painel" role="tabpanel" id="gesto-2">
+            <figure class="ui-figura painel-tela">
+<div class="tela-3d" data-cine="inclinar" data-cine-graus="4"><div class="tela-corte" data-olho="88% 62%">
+              <div class="ui-conversa gesto" data-motion="conversa" data-motion-repetir>
+                <div class="ui-conversa-topo">
+                  <span class="ui-avatar ui-avatar--steel"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg></span>
+                  <div class="ui-conversa-quem"><p class="ui-conversa-nome">(00) 90000-0144</p><p class="ui-conversa-dados">Cliente desde maio <span class="ui-estado" data-estado="pessoa">Humano atendendo</span></p></div>
+                  <div class="ui-conversa-acoes"><span class="ui-botao alvo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-devolver"/></svg> Devolver para a IA</span></div>
+                  <p class="dono"><span class="antes">Responsável: <strong>Caio</strong></span><span class="depois">Responsável: <strong>Nina</strong>, Financeiro</span></p>
+                </div>
+                <div class="ui-mensagens">
+                  <p class="ui-balao ui-balao--cliente" data-passo>A segunda parcela veio com o valor errado.<span class="ui-balao-rodape">10:39</span></p>
+                  <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Caio</span>Quem resolve parcela é a Nina. Vou passar você para ela agora.<span class="ui-balao-rodape">10:40 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                  <div class="destinos prepara" data-passo><p class="destinos-titulo">Transferir para</p><p class="destino eh-escolhido">Nina <span>Financeiro</span></p><p class="destino">Rui <span>Estoque</span></p><p class="destino">Time de vendas <span>quem estiver na vez</span></p></div>
+                  <p class="ui-sistema vira" data-passo data-espera="1700"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Caio transferiu para Nina, Financeiro, 10:41</p>
+                  <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Nina</span>Oi, aqui é a Nina. Já li tudo, não precisa explicar de novo. Estou corrigindo a parcela.<span class="ui-balao-rodape">10:43 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                </div>
+                <div class="ui-campo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-clipe"/></svg><span class="ui-campo-texto eh-dica">Mensagem ou / para atalhos</span><span class="ui-campo-enviar"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-enviar"/></svg></span></div>
+              </div>
+              </div></div>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+            <div class="painel-texto">
+              <p class="painel-conta" data-abas-contador>02 / 05</p>
+              <h3>Transferir</h3>
+              <p class="painel-resumo">O assunto é de outro setor. Você escolhe a pessoa ou o time, e quem recebe abre a conversa inteira, desde o começo.</p>
+              <dl class="virada"><div><dt>Antes</dt><dd>Com Caio</dd></div><div><dt>Depois</dt><dd>Com Nina</dd></div></dl>
+            </div>
+          </div>
+          <div class="painel" role="tabpanel" id="gesto-3">
+            <figure class="ui-figura painel-tela">
+<div class="tela-3d" data-cine="inclinar" data-cine-graus="4"><div class="tela-corte" data-olho="12% 94%">
+              <div class="ui-conversa gesto" data-motion="conversa" data-motion-repetir>
+                <div class="ui-conversa-topo">
+                  <span class="ui-avatar ui-avatar--violet">B</span>
+                  <div class="ui-conversa-quem"><p class="ui-conversa-nome">Beto</p><p class="ui-conversa-dados">(00) 90000-0101 <span class="ui-estado" data-estado="pessoa">Humano atendendo</span></p></div>
+                  <div class="ui-conversa-acoes"><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-devolver"/></svg> Devolver para a IA</span></div>
+                  <p class="dono">Responsável: <strong>Lia</strong></p>
+                </div>
+                <div class="ui-mensagens">
+                  <p class="ui-balao ui-balao--cliente" data-passo>Ainda tem a cadeira verde? Preciso de quatro.<span class="ui-balao-rodape">15:20</span></p>
+                  <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Lia</span>Vou conferir no depósito, um minuto.<span class="ui-balao-rodape">15:21 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                  <p class="ui-nota vira" data-passo data-espera="3600"><span class="ui-nota-titulo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-cadeado"/></svg> Nota interna, só a equipe vê</span><span class="ui-mencao">@Rui</span> sobraram quatro cadeiras verdes?</p>
+                  <p class="ui-nota" data-passo><span class="ui-nota-titulo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-cadeado"/></svg> Nota interna, só a equipe vê</span><span class="ui-mencao">@Lia</span> sobraram seis. Separei quatro.</p>
+                  <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Lia</span>Tem, sim, Beto. As quatro já estão separadas com o seu nome.<span class="ui-balao-rodape">15:24 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                </div>
+                <div class="ui-campo campo-nota">
+                  <div class="ui-atalhos antes" data-apos-digitar><p class="ui-atalho eh-ativo"><span class="ui-atalho-nome">Rui</span><span class="ui-atalho-texto">Estoque</span></p><p class="ui-atalho"><span class="ui-atalho-nome">Nina</span><span class="ui-atalho-texto">Financeiro</span></p></div>
+                  <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-cadeado"/></svg><span class="ui-campo-texto antes" data-motion="digitar" data-motion-repetir data-atraso="1300" data-texto="@Ru">@Ru</span><span class="ui-campo-texto eh-dica depois">Mensagem ou / para atalhos</span><span class="ui-campo-enviar"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-enviar"/></svg></span>
+                </div>
+              </div>
+              </div></div>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+            <div class="painel-texto">
+              <p class="painel-conta" data-abas-contador>03 / 05</p>
+              <h3>Nota interna</h3>
+              <p class="painel-resumo">Falta uma resposta que só o colega tem. Chame com @ dentro da própria conversa. O cliente não vê nada.</p>
+              <dl class="virada"><div><dt>Antes</dt><dd>Recado perdido em outro grupo</dd></div><div><dt>Depois</dt><dd>Tudo na mesma conversa</dd></div></dl>
+            </div>
+          </div>
+          <div class="painel" role="tabpanel" id="gesto-4">
+            <figure class="ui-figura painel-tela">
+<div class="tela-3d" data-cine="inclinar" data-cine-graus="4"><div class="tela-corte" data-olho="12% 94%">
+              <div class="ui-conversa gesto" data-motion="conversa" data-motion-repetir>
+                <div class="ui-conversa-topo">
+                  <span class="ui-avatar ui-avatar--steel"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg></span>
+                  <div class="ui-conversa-quem"><p class="ui-conversa-nome">(00) 90000-0177</p><p class="ui-conversa-dados">Primeira conversa <span class="ui-estado" data-estado="pessoa">Humano atendendo</span></p></div>
+                  <div class="ui-conversa-acoes"><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-devolver"/></svg> Devolver para a IA</span></div>
+                  <p class="dono">Responsável: <strong>Nina</strong></p>
+                </div>
+                <div class="ui-mensagens">
+                  <p class="ui-balao ui-balao--cliente" data-passo>Bom dia! Que horas vocês fecham?<span class="ui-balao-rodape">11:02</span></p>
+                  <p class="ui-balao ui-balao--cliente" data-passo>E no feriado, abre?<span class="ui-balao-rodape">11:02</span></p>
+                  <p class="ui-balao ui-balao--pessoa vira" data-passo data-espera="3900"><span class="ui-balao-autor">Nina</span>Abrimos de segunda a sexta, das 9h às 18h. Em feriado, das 9h às 13h.<span class="ui-balao-rodape">11:03 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                  <p class="ui-balao ui-balao--cliente" data-passo>Perfeito, passo aí amanhã.<span class="ui-balao-rodape">11:04</span></p>
+                </div>
+                <div class="ui-campo">
+                  <div class="ui-atalhos antes" data-apos-digitar><p class="ui-atalho eh-ativo"><span class="ui-atalho-nome">/horario</span><span class="ui-atalho-texto">Abrimos de segunda a sexta, das 9h às 18h. Em feriado, das 9h às 13h.</span></p><p class="ui-atalho"><span class="ui-atalho-nome">/horario-visita</span><span class="ui-atalho-texto">As visitas são com hora marcada.</span></p></div>
+                  <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-clipe"/></svg><span class="ui-campo-texto antes" data-motion="digitar" data-motion-repetir data-atraso="1100" data-texto="/hor">/hor</span><span class="ui-campo-texto eh-dica depois">Mensagem ou / para atalhos</span><span class="ui-campo-enviar"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-enviar"/></svg></span>
+                </div>
+              </div>
+              </div></div>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+            <div class="painel-texto">
+              <p class="painel-conta" data-abas-contador>04 / 05</p>
+              <h3>Resposta pronta</h3>
+              <p class="painel-resumo">A mesma pergunta chega dez vezes por dia. Digite a barra, escolha o texto e envie. A equipe inteira responde igual.</p>
+              <dl class="virada"><div><dt>Antes</dt><dd>/hor</dd></div><div><dt>Depois</dt><dd>O texto inteiro, sem erro</dd></div></dl>
+            </div>
+          </div>
+          <div class="painel" role="tabpanel" id="gesto-5">
+            <figure class="ui-figura painel-tela">
+<div class="tela-3d" data-cine="inclinar" data-cine-graus="4"><div class="tela-corte" data-olho="42% 15%">
+              <div class="ui-conversa gesto" data-motion="conversa" data-motion-repetir>
+                <div class="ui-conversa-topo">
+                  <span class="ui-avatar ui-avatar--violet">B</span>
+                  <div class="ui-conversa-quem"><p class="ui-conversa-nome">Beto</p><p class="ui-conversa-dados">(00) 90000-0101 <span class="ui-estado" data-estado="pessoa">Humano atendendo</span></p></div>
+                  <div class="ui-conversa-acoes"><span class="antes"><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao alvo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-devolver"/></svg> Devolver para a IA</span></span><span class="depois"><span class="ui-botao ui-botao--principal"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-assumir"/></svg> Assumir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-transferir"/></svg> Transferir</span><span class="ui-botao"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pausar"/></svg> Pausar IA</span></span></div>
+                  <p class="dono"><span class="antes">Responsável: <strong>Ana</strong></span><span class="depois">Quem responde agora: <strong>IA</strong></span></p>
+                </div>
+                <div class="ui-mensagens">
+                  <p class="ui-balao ui-balao--pessoa prepara" data-passo><span class="ui-balao-autor">Ana</span>Reserva feita para 14 de março, Beto. Até lá!<span class="ui-balao-rodape">17:55 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                  <p class="ui-sistema vira" data-passo data-estado="ia" data-espera="1900"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-devolver"/></svg> Ana devolveu a conversa para a IA, 17:58</p>
+                  <p class="ui-balao ui-balao--cliente" data-passo>Esqueci de perguntar: tem estacionamento?<span class="ui-balao-rodape">21:14</span></p>
+                  <p class="ui-balao ui-balao--ia" data-passo>Tem, sim, Beto. São 20 vagas no próprio salão, sem custo para os convidados.<span class="ui-balao-rodape"><span class="ui-fontes"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-fontes"/></svg> fontes</span> 21:14 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+                  <p class="ui-balao ui-balao--cliente" data-passo>Ótimo, obrigado!<span class="ui-balao-rodape">21:15</span></p>
+                </div>
+                <div class="ui-campo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-clipe"/></svg><span class="ui-campo-texto eh-dica">Mensagem ou / para atalhos</span><span class="ui-campo-enviar"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-enviar"/></svg></span></div>
+              </div>
+              </div></div>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+            <div class="painel-texto">
+              <p class="painel-conta" data-abas-contador>05 / 05</p>
+              <h3>Devolver para a IA</h3>
+              <p class="painel-resumo">Você resolveu a parte difícil. Devolva a conversa, e a IA cuida do que chegar depois, inclusive à noite.</p>
+              <dl class="virada"><div><dt>Antes</dt><dd>Com Ana</dd></div><div><dt>Depois</dt><dd>IA atendendo</dd></div></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topo-real">
+      <div class="contem topo-real-abre">
+        <h2 class="titulo titulo--grande"><span data-cine="texto">O nome fica no topo.</span> <span data-cine="texto" data-cine-atraso="220">A passagem fica escrita.</span></h2>
+        <p class="apoio" data-cine="surgir">Quem abre a conversa vê o responsável antes de digitar. E cada troca de mãos deixa uma linha com a hora, para ninguém depender da memória do colega.</p>
+      </div>
+    </section>
+    <section class="de-perto" data-cine="camera" data-cine-zoom="2.8" aria-label="Uma conversa real, de perto">
+      <div class="cine-camera-titulo"><p class="ui-legenda">Tela real do SETZ, com dados de demonstração</p></div>
+      <div class="cine-camera-quadro"><img src="../assets/telas/2x/conversa.webp" width="1676" height="1540" decoding="async" loading="lazy" alt="Conversa no SETZ com os botões Assumir, Transferir e Pausar IA, o aviso Sem responsável e as passagens registradas com hora"></div>
+      <ol class="cine-focos">
+        <li data-foco="1.2,1,31.4,5.9"><h3>Quem está aqui</h3><p>O nome, o telefone e o estado da conversa. IA desligada: daqui em diante, quem responde é gente.</p></li>
+        <li data-foco="1.2,7.3,12.6,7.8"><h3>Sem responsável</h3><p>Ninguém pegou ainda, e isso está escrito. Um toque em Assumir e a conversa passa a ter o seu nome.</p></li>
+        <li data-foco="27.6,69.4,46,3.7"><h3>De quem para quem</h3><p>Um agente de IA passou a conversa para outro, às 12:02. A linha fica ali, no meio das mensagens.</p></li>
+        <li data-foco="21.6,78.7,58,7.7"><h3>Quem mexeu</h3><p>Marina Alves pôs a conversa no quadro às 18:50 e tirou às 19:07. Ninguém precisa perguntar quem foi.</p></li>
+        <li data-foco="1.2,89,32,3.8"><h3>Para o cliente ou para a equipe</h3><p>Antes de escrever, você escolhe: mensagem ao cliente ou nota interna, que só a equipe vê.</p></li>
+      </ol>
+    </section>
+
+    <section class="passos" id="passos" data-tema="claro" data-cine="cortina">
+      <div class="contem">
+        <h2 class="titulo" data-cine="texto">Três passos para tirar o atendimento de um aparelho só</h2>
+        <ol class="escada">
+          <li class="degrau">
+            <span class="degrau-numero" aria-hidden="true"><span>1</span></span>
+            <div class="degrau-texto"><h3>Conecte o número</h3><p>Leia o QR code ou digite o código no celular. O número continua o mesmo, e cabe mais de um.</p></div>
+            <figure class="ui-figura"><div class="ui-moldura mini">
+              <p class="ui-apoio">Digite este código no WhatsApp</p>
+              <p class="codigo" data-motion="digitar" data-motion-repetir data-texto="K7Q2 9MXD">K7Q2 9MXD</p>
+              <p class="ui-apoio">ou leia o QR code na tela</p>
+            </div><figcaption class="ui-legenda">Exemplo ilustrativo</figcaption></figure>
+          </li>
+          <li class="degrau">
+            <span class="degrau-numero" aria-hidden="true"><span>2</span></span>
+            <div class="degrau-texto"><h3>Convide a equipe</h3><p>Cada pessoa entra com o próprio acesso. Você define o papel e o que ela enxerga.</p></div>
+            <figure class="ui-figura"><div class="ui-moldura mini">
+              <table class="papeis" data-motion="conversa" data-motion-repetir data-intervalo="350">
+                <thead><tr><th scope="col">Pessoa</th><th scope="col">Papel</th><th scope="col">Leads</th></tr></thead>
+                <tbody><tr data-passo><th scope="row">Ana</th><td>Gerência</td><td>Todos</td></tr><tr data-passo><th scope="row">Caio</th><td>Vendas</td><td>Só os dele</td></tr><tr data-passo><th scope="row">Nina</th><td>Financeiro</td><td>Só os dela</td></tr></tbody>
+              </table>
+            </div><figcaption class="ui-legenda">Exemplo ilustrativo</figcaption></figure>
+          </li>
+          <li class="degrau">
+            <span class="degrau-numero" aria-hidden="true"><span>3</span></span>
+            <div class="degrau-texto"><h3>Distribua</h3><p>Crie as filas, ponha prazo em cada uma e escolha como as conversas são repartidas.</p></div>
+            <figure class="ui-figura"><div class="ui-moldura mini">
+              <dl class="ajuste" data-motion="conversa" data-motion-repetir data-intervalo="350"><div data-passo><dt>Fila</dt><dd>Vendas</dd></div><div data-passo><dt>Prazo</dt><dd>30 minutos</dd></div><div data-passo><dt>Distribuir por</dt><dd>Rodízio</dd></div><div data-passo><dt>Quem atende</dt><dd>Ana, Caio e Nina</dd></div></dl>
+            </div><figcaption class="ui-legenda">Exemplo ilustrativo</figcaption></figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="filas" id="filas">
+      <div class="contem">
+        <div class="filas-abre">
+          <h2 class="titulo titulo--grande" data-cine="texto">Chegou, já tem dono.</h2>
+          <p class="apoio" data-cine="surgir">Ninguém escolhe só a conversa fácil. A fila entrega uma para cada pessoa, na vez ou por sorteio.</p>
+        </div>
+        <div class="mesa" data-mesa>
+          <div class="chave" role="group" aria-label="Como distribuir"><button type="button" data-modo="rodizio" aria-pressed="true">Rodízio</button><button type="button" data-modo="sorteio" aria-pressed="false">Sorteio</button></div>
+          <figure class="ui-figura">
+            <div class="ui-moldura mesa-tela">
+              <div class="entrada"><p class="ui-titulo">Chegando agora</p><span class="entrada-lugar"></span><p class="entrada-vazia">Ninguém esperando. Todas têm dono.</p></div>
+              <ol class="ui-fila">
+                <li class="ui-fila-pessoa eh-proximo" data-pessoa="Ana"><span class="ui-avatar ui-avatar--violet">A</span><span class="ui-fila-nome">Ana</span><ul class="pista"><li class="chamado" data-ordem="0">Quero um orçamento</li><li class="chamado" data-ordem="3">Preciso trocar</li><li class="chamado" data-ordem="6">Vocês instalam?</li></ul><span class="ui-fila-carga">Recebe a próxima</span></li>
+                <li class="ui-fila-pessoa" data-pessoa="Caio"><span class="ui-avatar ui-avatar--electric">C</span><span class="ui-fila-nome">Caio</span><ul class="pista"><li class="chamado" data-ordem="1">Segunda via, por favor</li><li class="chamado" data-ordem="4">Posso visitar hoje?</li><li class="chamado" data-ordem="7">Tem na cor azul?</li></ul><span class="ui-fila-carga">3 conversas</span></li>
+                <li class="ui-fila-pessoa" data-pessoa="Nina"><span class="ui-avatar ui-avatar--steel">N</span><span class="ui-fila-nome">Nina</span><ul class="pista"><li class="chamado" data-ordem="2">Abre no sábado?</li><li class="chamado" data-ordem="5">Cadê minha entrega?</li><li class="chamado" data-ordem="8">Quero remarcar</li></ul><span class="ui-fila-carga">3 conversas</span></li>
+              </ol>
+              <p class="ui-fila-volta">Depois de Nina, volta para Ana.</p>
+            </div>
+            <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+          </figure>
+        </div>
+        <div class="filas-par" data-cine="cascata" data-cine-passo="140">
+          <div>
+            <h3>O que é urgente anda na frente</h3>
+            <p class="apoio">Cada fila tem o seu prazo. A barra enche conforme o tempo passa.</p>
+            <figure class="ui-figura">
+              <ul class="prazos" data-motion="barras" data-motion-repetir>
+                <li class="ui-barra-fonte eh-destaque" style="--v:80"><span class="prazo-nome">Reclamação <small>prazo de 15 min</small></span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor">restam 3 min</span></li>
+                <li class="ui-barra-fonte" style="--v:40"><span class="prazo-nome">Vendas <small>prazo de 30 min</small></span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor">restam 18 min</span></li>
+                <li class="ui-barra-fonte" style="--v:25"><span class="prazo-nome">Dúvidas <small>prazo de 2 h</small></span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor">resta 1h30</span></li>
+              </ul>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+          </div>
+          <div data-visao>
+            <h3>Todos os leads ou só os meus</h3>
+            <p class="apoio">A gerência escolhe o que cada pessoa enxerga. Veja a tela do Caio nos dois casos.</p>
+            <div class="chave" role="group" aria-label="O que o Caio enxerga"><button type="button" data-ver="todos" aria-pressed="true">Todos</button><button type="button" data-ver="meus" aria-pressed="false">Só os meus</button></div>
+            <figure class="ui-figura">
+              <ul class="leads"><li class="lead"><span class="lead-assunto">Beto, salão em março</span><span class="lead-dono">Com Ana</span></li><li class="lead eh-meu"><span class="lead-assunto">Orçamento de 12 janelas</span><span class="lead-dono">Com Caio</span></li><li class="lead"><span class="lead-assunto">Parcela corrigida</span><span class="lead-dono">Com Nina</span></li><li class="lead eh-meu"><span class="lead-assunto">Visita na quinta</span><span class="lead-dono">Com Caio</span></li><li class="lead"><span class="lead-assunto">Horário de feriado</span><span class="lead-dono">Com Nina</span></li></ul>
+              <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recados" id="recados" data-tema="claro" data-cine="cortina">
+      <div class="contem">
+        <h2 class="titulo titulo--grande" data-cine="texto">Nem todo recado é escrito</h2>
+        <ul class="mural" data-cine="cascata" data-cine-passo="80">
+          <li class="mural-largo"><div class="desenho onda" data-motion="barras" data-motion-repetir aria-hidden="true"><span class="ui-barra" style="--v:20"></span><span class="ui-barra" style="--v:38"></span><span class="ui-barra" style="--v:62"></span><span class="ui-barra" style="--v:90"></span><span class="ui-barra" style="--v:54"></span><span class="ui-barra" style="--v:30"></span><span class="ui-barra" style="--v:72"></span><span class="ui-barra" style="--v:100"></span><span class="ui-barra" style="--v:66"></span><span class="ui-barra" style="--v:42"></span><span class="ui-barra" style="--v:26"></span><span class="ui-barra" style="--v:58"></span><span class="ui-barra" style="--v:84"></span><span class="ui-barra" style="--v:48"></span><span class="ui-barra" style="--v:34"></span><span class="ui-barra" style="--v:70"></span><span class="ui-barra" style="--v:92"></span><span class="ui-barra" style="--v:60"></span><span class="ui-barra" style="--v:36"></span><span class="ui-barra" style="--v:22"></span><span class="ui-barra" style="--v:46"></span><span class="ui-barra" style="--v:78"></span><span class="ui-barra" style="--v:52"></span><span class="ui-barra" style="--v:28"></span><span class="ui-barra" style="--v:18"></span><span class="onda-tempo">0:42</span></div><h3>Áudio gravado na hora</h3><p>Aperte, fale e envie, sem sair da conversa.</p></li>
+          <li><div class="desenho" aria-hidden="true"><svg class="tinta" data-cine="desenhar" viewBox="0 0 150 96"><path d="M2 2h146v92H2zM2 76l40-36 30 28 22-18 54 40"/><circle class="tinta-cheia" cx="108" cy="28" r="10"/></svg></div><h3>Foto</h3><p>A imagem abre ali mesmo, ao lado do texto.</p></li>
+          <li><div class="desenho" aria-hidden="true"><svg class="tinta" data-cine="desenhar" viewBox="0 0 80 96"><path d="M2 2h50l26 26v66H2zM52 2v26h26M16 46h46M16 60h46M16 74h28"/></svg><span class="arquivo">proposta.pdf</span></div><h3>Documento</h3><p>Proposta, contrato ou catálogo em arquivo.</p></li>
+          <li><div class="desenho" aria-hidden="true"><span class="apagada">Fica em R$ 90</span></div><h3>Apagar para os dois lados</h3><p>Mandou errado? Dá para apagar em até 2 dias.</p></li>
+          <li class="mural-largo"><div class="desenho" aria-hidden="true"><span class="rascunho">Oi, Beto. A visita de quinta continua de pé?<b>Rascunho da IA</b></span></div><h3>Sugestão da IA</h3><p>Ela escreve o rascunho. Você ajusta e decide se envia.</p></li>
+          <li class="mural-largo"><div class="desenho" aria-hidden="true" data-motion="conversa" data-motion-repetir><div class="ui-notificacao" data-passo data-espera="500"><span class="ui-avatar ui-avatar--violet">B</span><div class="ui-notificacao-texto"><p class="ui-notificacao-nome">Beto <span class="ui-notificacao-hora">agora</span></p><p class="ui-notificacao-mensagem">Cheguei, onde eu paro o carro?</p></div></div></div><h3>Notificação com som próprio</h3><p>Você reconhece o aviso do SETZ sem olhar a tela.</p></li>
+          <li><div class="desenho" aria-hidden="true"><span class="gigante">@Nina</span></div><h3>Menção</h3><p>Chame a colega pelo nome, dentro da nota.</p></li>
+          <li><div class="desenho" aria-hidden="true"><svg class="tinta tinta--etiqueta" data-cine="desenhar" viewBox="0 0 170 60"><path class="tinta-cheia" d="M24 2h144v56H24L2 30z"/><circle cx="26" cy="30" r="5"/><text x="46" y="37">Orçamento</text></svg></div><h3>Etiqueta</h3><p>Marque o assunto e ache depois pelo filtro.</p></li>
+        </ul>
+        <p class="ui-legenda">Exemplo ilustrativo</p>
+      </div>
+    </section>
+
+    <section class="espera" id="numeros">
+      <div class="contem espera-grade">
+        <div>
+          <h2 class="titulo" data-cine="texto">Quanto tempo o cliente ficou esperando?</h2>
+          <p class="espera-numero" data-cine="numero" data-ate="27" data-sufixo=" s">27 s</p>
+          <p class="espera-nota" data-cine="surgir">É a 1ª resposta na nossa tela de demonstração. Na sua, o número é o da sua equipe, com quem está aguardando agora logo ao lado.</p>
+        </div>
+        <figure class="ui-figura espera-fotos">
+          <div class="recorte recorte--cartoes" data-cine="inclinar" data-cine-graus="4"><img src="../assets/telas/2x/painel-funil.webp" width="2340" height="1470" decoding="async" loading="lazy" alt="Dashboard do SETZ: Aguardando agora, 0, ninguém esperando. 1ª resposta, 27 segundos, na faixa rápida"></div>
+          <div class="recorte recorte--atencao" data-cine="paralaxe" data-cine-vel="-0.1"><img src="../assets/telas/2x/painel-funil.webp" width="2340" height="1470" decoding="async" loading="lazy" alt="Precisa de atenção: 1 pedido com prazo vencido nas filas"></div>
+          <figcaption class="ui-legenda">Telas reais do SETZ, com dados de demonstração</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="antes-contratar" id="antes">
+      <div class="contem">
+        <h2 class="titulo titulo--grande" data-cine="texto">Dito antes, para não virar surpresa</h2>
+        <dl class="ditos">
+          <div><dt data-cine="texto">É WhatsApp, e só.</dt><dd data-cine="texto-tinta">As conversas são só de WhatsApp. Mensagem de outra rede não entra na caixa da equipe.</dd></div>
+          <div><dt data-cine="texto">O número pede cuidado.</dt><dd data-cine="texto-tinta">A conexão é feita por um serviço que não é o oficial. O WhatsApp pode bloquear um número por mau uso, como disparar mensagem para quem nunca falou com você.</dd></div>
+          <div><dt data-cine="texto">O vendedor sai. A conversa fica.</dt><dd data-cine="texto-tinta">O histórico é da empresa, não do aparelho de ninguém. Quando alguém sai, <s>Com Caio</s> vira <strong>Com Nina</strong>, e o cliente continua de onde parou.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="resto">
+      <div class="contem">
+        <h2 class="resto-titulo">O atendimento é a porta de entrada</h2>
+        <p class="resto-frase" data-cine="texto">Da mesma conversa saem o cartão no <b>funil</b>, a <b>tarefa</b> com prazo, a <b>ficha</b> do cliente, a <b>campanha</b> para quem sumiu e os <b>números</b> do gestor. Já vem tudo no SETZ.</p>
+      </div>
+    </section>
+
+    <section class="planos" id="planos" data-tema="claro" data-rascunho-preco data-cine="cortina">
+      <div class="contem">
+        <div class="planos-abre"><h2 class="titulo" data-cine="texto">O preço de organizar o atendimento</h2><p>Valores em proposta. Ainda não estão à venda.</p></div>
+        <div class="planos-linhas" data-cine="holofote cascata" data-cine-passo="120">
+          <article class="plano" style="--v:16"><span class="plano-medida" aria-hidden="true"></span><h3>Essencial</h3><p class="plano-preco"><span>R$</span> <strong data-cine="numero" data-ate="197">197</strong> <span>/mês</span></p><p class="plano-creditos"><strong>2.000</strong> créditos de IA por mês</p><button type="button" class="btn btn-secundario" data-abrir-demo>Pedir demonstração</button></article>
+          <article class="plano" style="--v:40"><span class="plano-medida" aria-hidden="true"></span><h3>Pro</h3><p class="plano-preco"><span>R$</span> <strong data-cine="numero" data-ate="247">247</strong> <span>/mês</span></p><p class="plano-creditos"><strong>5.000</strong> créditos de IA por mês</p><button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button></article>
+          <article class="plano" style="--v:100"><span class="plano-medida" aria-hidden="true"></span><h3>Equipe</h3><p class="plano-preco"><span>R$</span> <strong data-cine="numero" data-ate="697">697</strong> <span>/mês</span></p><p class="plano-creditos"><strong>12.500</strong> créditos de IA por mês</p><button type="button" class="btn btn-secundario" data-abrir-demo>Pedir demonstração</button></article>
+        </div>
+        <p class="planos-nota">A linha azul compara os créditos de IA de cada plano. No anual, você paga 6 meses e leva 12.</p>
+        <dl class="extras"><div><dt>Número de WhatsApp a mais</dt><dd>R$ 29,90/mês</dd></div><div><dt>1.000 créditos avulsos</dt><dd>R$ 39,90</dd></div><div><dt>3.000 créditos avulsos</dt><dd>R$ 89,90</dd></div><div><dt>10.000 créditos avulsos</dt><dd>R$ 199,90</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="perguntas" id="perguntas" data-tema="claro">
+      <div class="contem">
+        <h2 class="titulo" data-cine="texto">Perguntas de quem divide o mesmo número</h2>
+        <div class="perguntas-lista">
+          <div>
+            <details class="pergunta" open><summary>Vamos ter que trocar de número?</summary><div>Não. Você conecta o número que os clientes já conhecem, por QR code ou código. Se houver mais de um, todos aparecem na mesma caixa.</div></details>
+            <details class="pergunta"><summary>Cada pessoa vê as conversas de todo mundo?</summary><div>Você decide. A gerência escolhe se cada pessoa vê todos os leads ou só os dela, e os papéis definem o que cada uma pode fazer.</div></details>
+            <details class="pergunta"><summary>Dá para atender pelo celular?</summary><div>Dá. O SETZ abre no navegador do computador e do celular, e você pode salvar na tela inicial.</div></details>
+          </div>
+          <div>
+            <details class="pergunta"><summary>Preciso usar a IA para usar a caixa da equipe?</summary><div>Não. A IA só responde se você ligar. Também dá para receber apenas uma sugestão, que fica como rascunho até alguém enviar.</div></details>
+            <details class="pergunta"><summary>Se duas pessoas abrirem a mesma conversa?</summary><div>O topo mostra quem é o responsável. As duas veem o nome antes de escrever, e a passagem de uma para outra fica registrada.</div></details>
+            <details class="pergunta"><summary>Quem consegue ver os dados dos meus clientes?</summary><div>Os dados de cada empresa ficam separados. Há verificação em duas etapas, registro de quem mudou o quê por 1 ano e uma cópia completa para baixar. Quando a IA é usada, trechos da conversa vão para a OpenAI.</div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fecho">
+      <p class="eco" aria-hidden="true"><span>Você Você Você Você Você Você Você Você Você </span><span>Você Você Você Você Você Você Você Você Você </span><span>Você Você Você Você Você Você Você Você Você </span><span>Você Você Você <b>Ana</b> Você Você Você Você </span><span>Você Você Você Você Você Você Você Você Você </span><span>Você Você Você Você Você Você Você Você Você </span><span>Você Você Você Você Você Você Você Você Você </span><span>Você Você Você Você Você Você Você Você Você </span></p>
+      <div class="contem">
+        <h2><span data-cine="texto">Quem respondeu o seu último cliente?</span> <span class="lime" data-cine="texto" data-cine-atraso="350">Se precisou perguntar, fale com a gente.</span></h2>
+        <p data-cine="surgir">Conte quantas pessoas atendem hoje e em quantos números. A equipe do SETZ mostra como a sua fila ficaria.</p>
+        <div class="botoes"><button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button><a class="btn btn-secundario" href="#filas">Rever as filas</a><a class="btn btn-secundario" data-whatsapp hidden><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-mensagem"/></svg> Falar no WhatsApp</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="contem">
+      <img src="../assets/logos/SETZ_Logo_Principal_Mist-Lime_v1.2.svg" alt="SETZ" width="132" height="28">
+      <nav aria-label="Rodapé"><a href="../privacidade/">Privacidade</a><a href="https://setz-principal.vercel.app/termos">Termos</a><a data-entrar href="https://setz-principal.vercel.app">Entrar</a></nav>
+      <p>As telas marcadas como exemplo ilustrativo usam dados fictícios.</p>
+    </div>
+  </footer>
+</body>
+</html>

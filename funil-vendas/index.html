@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funil de vendas que mostra o que parou e por quê | SETZ</title><meta name="description" content="Quadro com prazo por etapa, automações sem programar, motivos de perda e resultado por responsável. Veja no SETZ onde cada lead parou. Peça uma demonstração.">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<meta name="theme-color" content="#101114">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/ui.css"><link rel="stylesheet" href="../assets/cinema.css"><link rel="stylesheet" href="pagina.css">
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
+<!-- pagina.js vem antes de motions.js de propósito: ele segura o quadro até a mesa ficar plana e, no celular, encurta a viagem. -->
+<script src="../assets/config.js" defer></script><script src="../assets/site.js" defer></script><script src="pagina.js" defer></script><script src="../assets/motions.js" defer></script>
+<script src="../assets/cinema.js" defer></script>
+</head>
+<body data-cine-abertura data-cine-progresso data-cine-grao>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ui-i-visto" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="ui-i-pessoa" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="ui-i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="ui-i-sino" viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0M6 8a6 6 0 0 1 12 0c0 4.5 1.4 5.8 2.7 7.3A1 1 0 0 1 20 17H4a1 1 0 0 1-.74-1.67C4.6 13.96 6 12.5 6 8"/></symbol>
+  <symbol id="ui-i-mensagem" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="ui-i-tarefas" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+  <symbol id="ui-i-gatilho" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></symbol>
+  <symbol id="ui-i-etiqueta" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42Z"/><path d="M7.5 7.5h.01"/></symbol>
+  <symbol id="i-mover" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M8 12h8M13 9l3 3-3 3"/></symbol>
+  <symbol id="i-sistema" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<header class="nav" data-cine-nav>
+  <a class="nav-logo" href="#conteudo" aria-label="SETZ, início"><img src="../assets/logos/SETZ_Logo_Principal_Mist-Lime_v1.2.svg" alt="SETZ" width="132" height="28"></a>
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-gaveta">Menu</button>
+  <div class="nav-gaveta" id="nav-gaveta">
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#gargalo">Onde para</a><a href="#recursos">Recursos</a><a href="#relatorios">Relatórios</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="nav-acoes">
+      <a class="btn btn-fantasma" data-entrar href="https://setz-principal.vercel.app">Entrar</a>
+      <button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- 1. Abertura e quadro -->
+  <section class="palco">
+    <div class="contem palco-texto">
+      <p class="rotulo" data-cine="surgir">Funil e vendas</p>
+      <h1>O lead não sumiu. <em>Ficou parado numa coluna.</em></h1>
+      <p class="palco-forte" data-cine="surgir">O SETZ mostra qual, há quantos dias e com quem.</p>
+      <p class="palco-apoio" data-cine="surgir">Cada venda em aberto é um cartão com valor, prazo e responsável. Quando um deles passa do prazo, fica marcado no quadro. E você pode criar uma regra para avisar a equipe.</p>
+      <div class="acoes" data-cine="cascata">
+        <button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button>
+        <a class="btn btn-secundario" href="#gargalo">Ver onde o lead para</a>
+        <a class="btn btn-fantasma" data-whatsapp hidden>Falar no WhatsApp</a>
+      </div>
+    </div>
+    <figure class="palco-quadro">
+      <div class="luz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="palco-mesa" data-cine="palco" data-cine-graus="50">
+      <div class="ui-moldura ui-moldura--barra">
+        <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>Quadro Vendas</span><span class="palco-conta">16 leads</span></div>
+        <div class="ui-corpo">
+          <div class="ui-quadro" data-motion="quadro" data-motion-repetir data-intervalo="1700" tabindex="0" role="group" aria-label="Quadro de vendas com cinco colunas, exemplo ilustrativo">
+            <section class="ui-coluna" data-coluna="novo">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Novo lead</p><span class="ui-coluna-contagem">4</span><span class="ui-coluna-total" data-total="16400">R$ 16.400</span></div>
+              <div class="ui-coluna-lista">
+                <article class="ui-cartao" data-valor="3900"><p class="ui-cartao-nome">Nina</p><p class="ui-cartao-valor">R$ 3.900</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Painel de sala</p></article>
+                <article class="ui-cartao" data-valor="5200"><p class="ui-cartao-nome">(00) 90000-0231</p><p class="ui-cartao-valor">R$ 5.200</p><span class="ui-avatar ui-avatar--steel">R</span><p class="ui-cartao-etiqueta">Home office</p></article>
+                <article class="ui-cartao" data-valor="2700"><p class="ui-cartao-nome">(00) 90000-0236</p><p class="ui-cartao-valor">R$ 2.700</p><span class="ui-avatar ui-avatar--electric">C</span><p class="ui-cartao-etiqueta">Banheiro</p></article>
+                <article class="ui-cartao" data-valor="4600"><p class="ui-cartao-nome">(00) 90000-0239</p><p class="ui-cartao-valor">R$ 4.600</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Quarto de hóspedes</p></article>
+              </div>
+            </section>
+            <section class="ui-coluna" data-coluna="qualificado">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Qualificado</p><span class="ui-coluna-contagem">4</span><span class="ui-coluna-total" data-total="26900">R$ 26.900</span></div>
+              <div class="ui-coluna-lista">
+                <article class="ui-cartao" data-valor="8400"><p class="ui-cartao-nome">(00) 90000-0219</p><p class="ui-cartao-valor">R$ 8.400</p><span class="ui-avatar ui-avatar--electric">C</span><p class="ui-cartao-etiqueta">Quarto de casal</p></article>
+                <article class="ui-cartao" data-valor="3100"><p class="ui-cartao-nome">(00) 90000-0222</p><p class="ui-cartao-valor">R$ 3.100</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Lavanderia</p></article>
+                <article class="ui-cartao" data-valor="9600"><p class="ui-cartao-nome">(00) 90000-0225</p><p class="ui-cartao-valor">R$ 9.600</p><span class="ui-avatar ui-avatar--steel">R</span><p class="ui-cartao-etiqueta">Closet</p></article>
+                <article class="ui-cartao" data-valor="5800"><p class="ui-cartao-nome">(00) 90000-0228</p><p class="ui-cartao-valor">R$ 5.800</p><span class="ui-avatar ui-avatar--electric">C</span><p class="ui-cartao-etiqueta">Sala de jantar</p></article>
+              </div>
+            </section>
+            <section class="ui-coluna" data-coluna="proposta">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Proposta enviada</p><span class="ui-coluna-contagem">4</span><span class="ui-coluna-total" data-total="38100">R$ 38.100</span></div>
+              <div class="ui-coluna-lista">
+                <article class="ui-cartao ui-cartao--parado" data-valor="18500"><p class="ui-cartao-nome">Lia</p><p class="ui-cartao-valor">R$ 18.500</p><span class="ui-avatar ui-avatar--electric">C</span><p class="ui-cartao-etiqueta">Cozinha completa</p><p class="ui-cartao-prazo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-relogio"/></svg> Prazo venceu há 3 dias</p></article>
+                <article class="ui-cartao" data-valor="7300" data-mover-para="negociacao"><p class="ui-cartao-nome">Beto</p><p class="ui-cartao-valor">R$ 7.300</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Escritório</p></article>
+                <article class="ui-cartao" data-valor="6900"><p class="ui-cartao-nome">(00) 90000-0208</p><p class="ui-cartao-valor">R$ 6.900</p><span class="ui-avatar ui-avatar--steel">R</span><p class="ui-cartao-etiqueta">Closet</p></article>
+                <article class="ui-cartao" data-valor="5400"><p class="ui-cartao-nome">(00) 90000-0211</p><p class="ui-cartao-valor">R$ 5.400</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Quarto infantil</p></article>
+              </div>
+            </section>
+            <section class="ui-coluna" data-coluna="negociacao">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Negociação</p><span class="ui-coluna-contagem">2</span><span class="ui-coluna-total" data-total="25800">R$ 25.800</span></div>
+              <div class="ui-coluna-lista">
+                <article class="ui-cartao" data-valor="14200" data-mover-para="ganho"><p class="ui-cartao-nome">(00) 90000-0197</p><p class="ui-cartao-valor">R$ 14.200</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Cozinha e sala</p></article>
+                <article class="ui-cartao" data-valor="11600"><p class="ui-cartao-nome">(00) 90000-0201</p><p class="ui-cartao-valor">R$ 11.600</p><span class="ui-avatar ui-avatar--electric">C</span><p class="ui-cartao-etiqueta">Área gourmet</p></article>
+              </div>
+            </section>
+            <section class="ui-coluna ui-coluna--ganho" data-coluna="ganho">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Ganho</p><span class="ui-coluna-contagem">2</span><span class="ui-coluna-total" data-total="19000">R$ 19.000</span></div>
+              <div class="ui-coluna-lista">
+                <article class="ui-cartao" data-valor="12900"><p class="ui-cartao-nome">(00) 90000-0184</p><p class="ui-cartao-valor">R$ 12.900</p><span class="ui-avatar ui-avatar--steel">R</span><p class="ui-cartao-etiqueta">Dois quartos</p></article>
+                <article class="ui-cartao" data-valor="6100"><p class="ui-cartao-nome">(00) 90000-0190</p><p class="ui-cartao-valor">R$ 6.100</p><span class="ui-avatar ui-avatar--violet">A</span><p class="ui-cartao-etiqueta">Estante</p></article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      </div>
+      <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. Onde o lead para -->
+  <section class="gargalo secao" id="gargalo">
+    <div class="contem">
+      <div class="cabeca">
+        <p class="rotulo" data-cine="surgir">O gargalo</p>
+        <h2 data-cine="texto">Todo funil aperta em algum lugar. <em>O seu aperta onde?</em></h2>
+        <p class="gargalo-tinta" data-cine="texto-tinta">Neste exemplo, cada linha é um lead. A proposta sai rápido e depois ninguém volta a falar: é ali que quase cinquenta ficam pelo caminho.</p>
+      </div>
+    </div>
+    <div class="fluxo-cena">
+      <figure class="fluxo">
+        <svg class="fluxo-linhas fluxo-linhas--deitado" viewBox="0 -25 1200 330" preserveAspectRatio="none" aria-hidden="true"><g id="fluxo-leads"><g><path d="M0 44.5h240M0 46.5h240M0 48.5h240M0 50.5h240M0 52.5h240M0 54.5h240M0 56.5h240M0 58.5h240M0 60.5h240M0 62.5h240M0 64.5h240M0 66.5h240M0 68.5h240M0 70.5h240M0 72.5h240M0 74.5h240M0 76.5h240M0 78.5h240M0 80.5h240M0 82.5h240M0 84.5h240M0 86.5h240M0 88.5h240M0 90.5h240M0 92.5h240M0 94.5h240M0 96.5h240M0 98.5h240M0 100.5h240M0 102.5h240M0 104.5h240M0 106.5h240M0 108.5h240M0 110.5h240M0 112.5h240M0 114.5h240M0 116.5h240M0 118.5h240M0 120.5h240M0 122.5h240M0 124.5h240M0 126.5h240M0 128.5h240M0 130.5h240M0 132.5h240M0 134.5h240M0 136.5h240M0 138.5h240M0 140.5h240M0 142.5h240M0 144.5h240M0 146.5h240M0 148.5h240M0 150.5h240M0 152.5h240M0 154.5h240M0 156.5h240M0 158.5h240M0 160.5h240M0 162.5h240M0 164.5h240M0 166.5h240M0 168.5h240M0 170.5h240M0 172.5h240M0 174.5h240M0 176.5h240M0 178.5h240M0 180.5h240M0 182.5h240M0 184.5h240M0 186.5h240M0 188.5h240M0 190.5h240M0 192.5h240M0 194.5h240M0 196.5h240M0 198.5h240M0 200.5h240M0 202.5h240M0 204.5h240M0 206.5h240M0 208.5h240M0 210.5h240M0 212.5h240M0 214.5h240M0 216.5h240M0 218.5h240M0 220.5h240M0 222.5h240M0 224.5h240M0 226.5h240M0 228.5h240M0 230.5h240M0 232.5h240M0 234.5h240"/><path class="fluxo-sai" d="M0 0.5h110q30 0 44 -34M0 2.5h114q30 0 44 -33M0 4.5h118q30 0 44 -32M0 6.5h122q30 0 44 -32M0 8.5h126q30 0 44 -31M0 10.5h130q30 0 44 -30M0 12.5h135q30 0 44 -29M0 14.5h139q30 0 44 -29M0 16.5h143q30 0 44 -28M0 18.5h147q30 0 44 -27M0 20.5h151q30 0 44 -26M0 22.5h155q30 0 44 -26M0 24.5h159q30 0 44 -25M0 26.5h163q30 0 44 -24M0 28.5h167q30 0 44 -23M0 30.5h171q30 0 44 -22M0 32.5h175q30 0 44 -22M0 34.5h180q30 0 44 -21M0 36.5h184q30 0 44 -20M0 38.5h188q30 0 44 -19M0 40.5h192q30 0 44 -19M0 42.5h196q30 0 44 -18M0 236.5h196q30 0 44 18M0 238.5h192q30 0 44 19M0 240.5h188q30 0 44 19M0 242.5h184q30 0 44 20M0 244.5h180q30 0 44 21M0 246.5h175q30 0 44 22M0 248.5h171q30 0 44 22M0 250.5h167q30 0 44 23M0 252.5h163q30 0 44 24M0 254.5h159q30 0 44 25M0 256.5h155q30 0 44 26M0 258.5h151q30 0 44 26M0 260.5h147q30 0 44 27M0 262.5h143q30 0 44 28M0 264.5h139q30 0 44 29M0 266.5h135q30 0 44 29M0 268.5h130q30 0 44 30M0 270.5h126q30 0 44 31M0 272.5h122q30 0 44 32M0 274.5h118q30 0 44 32M0 276.5h114q30 0 44 33M0 278.5h110q30 0 44 34"/></g>
+          <g><path d="M240 68.5h240M240 70.5h240M240 72.5h240M240 74.5h240M240 76.5h240M240 78.5h240M240 80.5h240M240 82.5h240M240 84.5h240M240 86.5h240M240 88.5h240M240 90.5h240M240 92.5h240M240 94.5h240M240 96.5h240M240 98.5h240M240 100.5h240M240 102.5h240M240 104.5h240M240 106.5h240M240 108.5h240M240 110.5h240M240 112.5h240M240 114.5h240M240 116.5h240M240 118.5h240M240 120.5h240M240 122.5h240M240 124.5h240M240 126.5h240M240 128.5h240M240 130.5h240M240 132.5h240M240 134.5h240M240 136.5h240M240 138.5h240M240 140.5h240M240 142.5h240M240 144.5h240M240 146.5h240M240 148.5h240M240 150.5h240M240 152.5h240M240 154.5h240M240 156.5h240M240 158.5h240M240 160.5h240M240 162.5h240M240 164.5h240M240 166.5h240M240 168.5h240M240 170.5h240M240 172.5h240M240 174.5h240M240 176.5h240M240 178.5h240M240 180.5h240M240 182.5h240M240 184.5h240M240 186.5h240M240 188.5h240M240 190.5h240M240 192.5h240M240 194.5h240M240 196.5h240M240 198.5h240M240 200.5h240M240 202.5h240M240 204.5h240M240 206.5h240M240 208.5h240"/><path class="fluxo-sai" d="M240 44.5h110q30 0 44 -34M240 46.5h118q30 0 44 -33M240 48.5h125q30 0 44 -31M240 50.5h132q30 0 44 -30M240 52.5h140q30 0 44 -28M240 54.5h148q30 0 44 -27M240 56.5h155q30 0 44 -26M240 58.5h162q30 0 44 -24M240 60.5h170q30 0 44 -23M240 62.5h178q30 0 44 -21M240 64.5h185q30 0 44 -20M240 66.5h192q30 0 44 -18M240 210.5h200q30 0 44 17M240 212.5h192q30 0 44 18M240 214.5h185q30 0 44 20M240 216.5h178q30 0 44 21M240 218.5h170q30 0 44 23M240 220.5h162q30 0 44 24M240 222.5h155q30 0 44 26M240 224.5h148q30 0 44 27M240 226.5h140q30 0 44 28M240 228.5h132q30 0 44 30M240 230.5h125q30 0 44 31M240 232.5h118q30 0 44 33M240 234.5h110q30 0 44 34"/></g>
+          <g><path d="M480 116.5h240M480 118.5h240M480 120.5h240M480 122.5h240M480 124.5h240M480 126.5h240M480 128.5h240M480 130.5h240M480 132.5h240M480 134.5h240M480 136.5h240M480 138.5h240M480 140.5h240M480 142.5h240M480 144.5h240M480 146.5h240M480 148.5h240M480 150.5h240M480 152.5h240M480 154.5h240M480 156.5h240M480 158.5h240"/><path class="fluxo-para" d="M480 68.5h212M480 70.5h212M480 72.5h212M480 74.5h212M480 76.5h212M480 78.5h212M480 80.5h212M480 82.5h212M480 84.5h212M480 86.5h212M480 88.5h212M480 90.5h212M480 92.5h212M480 94.5h212M480 96.5h212M480 98.5h212M480 100.5h212M480 102.5h212M480 104.5h212M480 106.5h212M480 108.5h212M480 110.5h212M480 112.5h212M480 114.5h212M480 160.5h212M480 162.5h212M480 164.5h212M480 166.5h212M480 168.5h212M480 170.5h212M480 172.5h212M480 174.5h212M480 176.5h212M480 178.5h212M480 180.5h212M480 182.5h212M480 184.5h212M480 186.5h212M480 188.5h212M480 190.5h212M480 192.5h212M480 194.5h212M480 196.5h212M480 198.5h212M480 200.5h212M480 202.5h212M480 204.5h212M480 206.5h212M480 208.5h212"/></g>
+          <g><path d="M720 122.5h240M720 124.5h240M720 126.5h240M720 128.5h240M720 130.5h240M720 132.5h240M720 134.5h240M720 136.5h240M720 138.5h240M720 140.5h240M720 142.5h240M720 144.5h240M720 146.5h240M720 148.5h240M720 150.5h240"/><path class="fluxo-sai" d="M720 116.5h110q30 0 44 -34M720 118.5h140q30 0 44 -28M720 120.5h170q30 0 44 -23M720 152.5h200q30 0 44 17M720 154.5h170q30 0 44 23M720 156.5h140q30 0 44 28M720 158.5h110q30 0 44 34"/></g>
+          <g><path d="M960 122.5h240M960 124.5h240M960 126.5h240M960 128.5h240M960 130.5h240M960 132.5h240M960 134.5h240M960 136.5h240M960 138.5h240M960 140.5h240M960 142.5h240M960 144.5h240M960 146.5h240M960 148.5h240M960 150.5h240"/></g></g></svg>
+        <svg class="fluxo-linhas fluxo-linhas--em-pe" viewBox="0 0 330 1200" preserveAspectRatio="none" aria-hidden="true"><use href="#fluxo-leads" transform="matrix(0 1 1 0 25 0)"/></svg>
+        <span class="fluxo-ponto" aria-hidden="true"></span>
+        <p class="fluxo-aviso"><strong>49 pararam aqui</strong></p>
+        <ol class="fluxo-etapas">
+          <li><p class="fluxo-nome">Novo lead</p><p class="fluxo-quantos">140</p><p class="fluxo-tempo"><strong>3 h</strong><span>em média nesta etapa</span></p></li>
+          <li><p class="fluxo-nome">Qualificado</p><p class="fluxo-quantos">96</p><p class="fluxo-tempo"><strong>1 dia</strong><span>em média nesta etapa</span></p></li>
+          <li class="eh-gargalo"><p class="fluxo-nome">Proposta enviada</p><p class="fluxo-quantos">71</p><p class="fluxo-tempo"><strong>6 dias</strong><span>em média nesta etapa</span></p></li>
+          <li><p class="fluxo-nome">Negociação</p><p class="fluxo-quantos">22</p><p class="fluxo-tempo"><strong>2 dias</strong><span>em média nesta etapa</span></p></li>
+          <li><p class="fluxo-nome">Ganho</p><p class="fluxo-quantos">15</p><p class="fluxo-tempo"><strong>9 dias</strong><span>do contato ao fechamento</span></p></li>
+        </ol>
+        <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Linhas de recurso -->
+  <section class="secao" id="recursos">
+    <div class="contem">
+      <div class="cabeca">
+        <p class="rotulo" data-cine="surgir">O que destrava</p>
+        <h2 data-cine="texto">Descobrir que parou é metade. <em>A outra metade é alguém agir.</em></h2>
+      </div>
+
+      <div class="recursos-pilha" data-cine="pilha">
+      <article class="bloco bloco--dois automacao">
+        <div>
+          <h3>Você monta a regra. O quadro cumpre.</h3>
+          <p class="apoio">Escolha quando ela dispara, ao entrar ou ao ficar parado numa coluna, e o que acontece depois. Sem programar. Ligue e desligue as sete ações para ver a regra mudar.</p>
+          <ul class="acoes-lista">
+            <li><button type="button" aria-pressed="true" data-acao="tarefa">Criar tarefa</button></li>
+            <li><button type="button" aria-pressed="true" data-acao="mensagem">Mandar mensagem</button></li>
+            <li><button type="button" aria-pressed="true" data-acao="avisar">Avisar a equipe</button></li>
+            <li><button type="button" aria-pressed="false" data-acao="responsavel">Definir responsável</button></li>
+            <li><button type="button" aria-pressed="false" data-acao="etiqueta">Pôr etiqueta</button></li>
+            <li><button type="button" aria-pressed="false" data-acao="mover">Mover de coluna</button></li>
+            <li><button type="button" aria-pressed="false" data-acao="sistema">Avisar outro sistema</button></li>
+          </ul>
+        </div>
+        <figure class="ui-figura">
+          <div class="ui-painel">
+            <div class="ui-automacao">
+              <p class="ui-gatilho"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-gatilho"/></svg><span>Quando o lead ficar <strong>2 dias</strong> em <strong>Proposta enviada</strong></span></p>
+              <ul class="ui-acoes">
+                <li class="ui-acao" id="acao-tarefa"><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-tarefas"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Criar tarefa</span><span class="ui-acao-detalhe">Ligar para o cliente, prazo de hoje</span></span></li>
+                <li class="ui-acao" id="acao-mensagem"><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-mensagem"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Mandar mensagem</span><span class="ui-acao-detalhe">"Conseguiu olhar o projeto com calma?"</span></span></li>
+                <li class="ui-acao" id="acao-avisar"><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-sino"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Avisar a equipe</span><span class="ui-acao-detalhe">Caio e a gerência</span></span></li>
+                <li class="ui-acao" id="acao-responsavel" hidden><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Definir responsável</span><span class="ui-acao-detalhe">Ana</span></span></li>
+                <li class="ui-acao" id="acao-etiqueta" hidden><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-etiqueta"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Pôr etiqueta</span><span class="ui-acao-detalhe">esfriando</span></span></li>
+                <li class="ui-acao" id="acao-mover" hidden><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#i-mover"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Mover de coluna</span><span class="ui-acao-detalhe">para Retomar contato</span></span></li>
+                <li class="ui-acao" id="acao-sistema" hidden><svg class="elo" viewBox="0 0 28 38" aria-hidden="true"><path pathLength="1" d="M1 0V27Q1 37 11 37H28"/></svg><svg class="ui-icone" aria-hidden="true"><use href="#i-sistema"/></svg><span class="ui-acao-texto"><span class="ui-acao-nome">Avisar outro sistema</span><span class="ui-acao-detalhe">com os dados do lead</span></span></li>
+              </ul>
+              <p class="automacao-vazia" hidden>Nenhuma ação ligada. A regra não faz nada.</p>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </article>
+
+      <article class="bloco bloco--dois prazo">
+        <div class="bloco-texto">
+          <h3>Cada coluna tem o seu relógio</h3>
+          <p class="apoio">Um dia é muito para um lead novo e pouco para uma negociação. Você define o prazo de cada etapa, e o cartão que passa dele fica marcado no quadro.</p>
+        </div>
+        <figure class="ui-figura">
+          <ul class="prazo-lista">
+            <li style="--p:14.3;--d:4"><span class="prazo-nome">Novo lead</span><span class="prazo-limite">prazo de 1 dia</span><span class="prazo-trilho"></span><span class="prazo-dias">3 h</span></li>
+            <li style="--p:28.6;--d:14.3"><span class="prazo-nome">Qualificado</span><span class="prazo-limite">prazo de 2 dias</span><span class="prazo-trilho"></span><span class="prazo-dias">1 dia</span></li>
+            <li style="--p:42.9;--d:85.7" class="eh-vencido"><span class="prazo-nome">Proposta enviada</span><span class="prazo-limite">prazo de 3 dias, venceu há 3</span><span class="prazo-trilho"></span><span class="prazo-dias">6 dias</span></li>
+            <li style="--p:71.4;--d:28.6"><span class="prazo-nome">Negociação</span><span class="prazo-limite">prazo de 5 dias</span><span class="prazo-trilho"></span><span class="prazo-dias">2 dias</span></li>
+          </ul>
+          <figcaption class="ui-legenda">Exemplo ilustrativo. O traço é o prazo da etapa, o ponto é o lead mais antigo nela.</figcaption>
+        </figure>
+      </article>
+
+      <article class="bloco perdas">
+        <div class="bloco-topo">
+          <h3>Quarenta e nove perdas, cinco motivos</h3>
+          <p class="apoio">Ao marcar um negócio como perdido, o motivo fica registrado. No fim do mês você sabe se o problema é preço, prazo ou falta de retorno.</p>
+        </div>
+        <figure class="ui-figura">
+          <ul class="perdas-barras" data-motion="barras" data-motion-repetir>
+            <li class="ui-barra-fonte eh-destaque" style="--v:100"><span>Sem retorno</span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor" data-cine="numero" data-ate="19">19</span></li>
+            <li class="ui-barra-fonte" style="--v:73.7"><span>Preço</span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor" data-cine="numero" data-ate="14">14</span></li>
+            <li class="ui-barra-fonte" style="--v:42.1"><span>Fechou com outro</span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor" data-cine="numero" data-ate="8">8</span></li>
+            <li class="ui-barra-fonte" style="--v:26.3"><span>Prazo de entrega</span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor" data-cine="numero" data-ate="5">5</span></li>
+            <li class="ui-barra-fonte" style="--v:15.8"><span>Desistiu da obra</span><span class="ui-trilho"></span><span class="ui-barra-fonte-valor" data-cine="numero" data-ate="3">3</span></li>
+          </ul>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </article>
+
+      <article class="bloco podio">
+        <div class="bloco-topo">
+          <h3>Quem fechou, quanto e em quantos dias</h3>
+          <p class="apoio">O resultado por responsável sai do próprio quadro. Dá para ver quem vende mais e também quem fecha mais rápido.</p>
+        </div>
+        <figure class="ui-figura">
+          <ol class="podio-lugares">
+            <li class="podio-1"><span class="podio-lugar" aria-hidden="true"><span>1</span></span><p class="podio-nome">Ana</p><p class="podio-valor" data-cine="numero" data-ate="61400" data-prefixo="R$ ">R$ 61.400</p><p class="podio-apoio">6 ganhos <span>8 dias até fechar</span></p></li>
+            <li class="podio-2"><span class="podio-lugar" aria-hidden="true"><span>2</span></span><p class="podio-nome">Caio</p><p class="podio-valor" data-cine="numero" data-ate="48900" data-prefixo="R$ ">R$ 48.900</p><p class="podio-apoio">5 ganhos <span>11 dias até fechar</span></p></li>
+            <li class="podio-3"><span class="podio-lugar" aria-hidden="true"><span>3</span></span><p class="podio-nome">Rui</p><p class="podio-valor" data-cine="numero" data-ate="27300" data-prefixo="R$ ">R$ 27.300</p><p class="podio-apoio">4 ganhos <span>8 dias até fechar</span></p></li>
+          </ol>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </article>
+
+      <article class="bloco bloco--dois bloco--inverso adiamento">
+        <div class="bloco-texto">
+          <h3>Dá para adiar. Só não dá para adiar calado.</h3>
+          <p class="apoio">A tarefa nasce no cartão, com prazo e responsável, e aparece no calendário. Para empurrar a data, a pessoa escreve o motivo.</p>
+        </div>
+        <figure class="ui-figura">
+          <div class="ui-painel tarefas">
+            <div class="ui-tarefa ui-tarefa--atrasada"><span class="ui-tarefa-marca"></span><p class="ui-tarefa-texto"><span class="ui-tarefa-nome">Ligar para Lia sobre a cozinha</span><span class="ui-tarefa-prazo">Venceu ontem, 17h</span></p><span class="ui-avatar ui-avatar--electric">C</span></div>
+            <div class="adiar">
+              <p class="adiar-para">Adiar para <strong>amanhã, 10h</strong></p>
+              <p class="ui-apoio">Qual é o motivo?</p>
+              <div class="ui-campo"><span class="ui-campo-texto" data-motion="digitar" data-motion-repetir data-texto="Pediu para falar depois da reunião">Pediu para falar depois da reunião</span><span class="ui-botao ui-botao--principal" data-apos-digitar>Adiar</span></div>
+            </div>
+            <div class="ui-tarefa"><span class="ui-tarefa-marca"></span><p class="ui-tarefa-texto"><span class="ui-tarefa-nome">Medir a área gourmet</span><span class="ui-tarefa-prazo">Hoje, 14h</span></p><span class="ui-avatar ui-avatar--steel">R</span></div>
+            <div class="ui-tarefa ui-tarefa--feita"><span class="ui-tarefa-marca"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span><p class="ui-tarefa-texto"><span class="ui-tarefa-nome">Enviar o projeto do escritório para Beto</span><span class="ui-tarefa-prazo">Hoje, 9h</span></p><span class="ui-avatar ui-avatar--violet">A</span></div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </article>
+
+      <article class="bloco bloco--dois quadros" data-abas>
+        <div class="bloco-texto">
+          <h3>Um quadro para cada jeito de vender</h3>
+          <p class="apoio">Venda nova, pós-venda e parceria não andam no mesmo ritmo. Crie um quadro para cada uma, some o valor em aberto e salve os filtros que você abre todo dia.</p>
+          <div class="quadros-abas" role="tablist" aria-label="Quadros" aria-orientation="vertical">
+            <button type="button" role="tab" aria-controls="quadro-vendas" aria-selected="true">Vendas</button>
+            <button type="button" role="tab" aria-controls="quadro-pos">Pós-venda</button>
+            <button type="button" role="tab" aria-controls="quadro-parcerias">Parcerias</button>
+          </div>
+        </div>
+        <figure class="ui-figura">
+          <div class="ui-painel quadros-painel">
+            <div role="tabpanel" id="quadro-vendas">
+              <p class="ui-apoio">Valor em aberto</p><p class="quadros-valor">R$ 93.000</p>
+              <p class="ui-titulo">Filtros salvos</p>
+              <ul class="quadros-filtros"><li><span>Passaram do prazo</span><strong>1</strong></li><li><span>Acima de R$ 10.000</span><strong>2</strong></li><li><span>Sem tarefa marcada</span><strong>4</strong></li></ul>
+            </div>
+            <div role="tabpanel" id="quadro-pos">
+              <p class="ui-apoio">Valor em aberto</p><p class="quadros-valor">R$ 14.300</p>
+              <p class="ui-titulo">Filtros salvos</p>
+              <ul class="quadros-filtros"><li><span>Montagem nesta semana</span><strong>5</strong></li><li><span>Esperando peça</span><strong>2</strong></li><li><span>Pediram outro ambiente</span><strong>3</strong></li></ul>
+            </div>
+            <div role="tabpanel" id="quadro-parcerias">
+              <p class="ui-apoio">Valor em aberto</p><p class="quadros-valor">R$ 126.000</p>
+              <p class="ui-titulo">Filtros salvos</p>
+              <ul class="quadros-filtros"><li><span>Arquitetos ativos</span><strong>8</strong></li><li><span>Primeira indicação</span><strong>3</strong></li><li><span>Sem contato há 30 dias</span><strong>2</strong></li></ul>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Relatórios: a cortina Violet abre e a câmera entra na tela. A câmera fica fora da cortina de propósito. -->
+  <section class="relatorios-abre" id="relatorios" data-cine="cortina">
+    <div class="contem">
+      <div class="cabeca">
+        <p class="rotulo" data-cine="surgir">Relatórios</p>
+        <h2 data-cine="texto">A reunião de vendas começa <em>com a tela já aberta.</em></h2>
+        <p data-cine="surgir">Conversão, tempo por etapa, resultado por responsável e motivos de perda. Os números saem do quadro que a equipe já usa, sem planilha paralela.</p>
+      </div>
+    </div>
+  </section>
+  <section class="lente" data-cine="camera" data-cine-zoom="2.2">
+    <div class="cine-camera-titulo"><h2>O que travou, <em>e por quê.</em></h2></div>
+    <div class="cine-camera-quadro">
+      <img src="../assets/telas/2x/painel-funil.webp" width="2340" height="1470" decoding="async" loading="lazy" alt="Dashboard do SETZ: 1ª resposta em 27 segundos, funil por etapa com 100% avançando em Novo lead e Qualificado e 0% em Visita agendada, 1 ganho, 1 perdido e 1 pedido com prazo vencido nas filas">
+    </div>
+    <ol class="cine-focos">
+      <li data-foco="26.9,1.8,23.8,30"><h3>A resposta foi rápida</h3><p>27 segundos até a 1ª resposta, na ponta rápida da régua. O problema não começou aqui.</p></li>
+      <li data-foco="2.6,43.4,58.8,20" data-foco-celular="36,43.4,25.4,20"><h3>Andou até a visita e parou</h3><p>100% avançam em Novo lead e em Qualificado. Em Visita agendada, 0% avançam.</p></li>
+      <li data-foco="2.6,76.6,58.8,12.6" data-foco-celular="2.6,76.6,34,12.6"><h3>Um ganho, um perdido</h3><p>O desfecho aparece logo abaixo das etapas. E cada perda guarda o motivo.</p></li>
+      <li data-foco="63.4,34.6,36.6,27.6"><h3>O que pede alguém agora</h3><p>1 pedido com prazo vencido nas filas, separado do resto em Precisa de atenção.</p></li>
+    </ol>
+    <p class="lente-nota">Tela do sistema em conta de demonstração, com dados de teste.</p>
+  </section>
+
+  <!-- 5. Comparação -->
+  <section class="secao comparacao">
+    <div class="contem">
+      <div class="cabeca">
+        <p class="rotulo" data-cine="surgir">Antes e depois</p>
+        <h2 data-cine="texto">As perguntas de sempre, <em>respondidas pelo quadro.</em></h2>
+      </div>
+      <div class="comparar">
+        <div class="comparar-topo" aria-hidden="true" data-cine="cascata"><p>Hoje</p><p>Com o SETZ</p></div>
+        <dl>
+          <div><dt><span class="so-leitor">Hoje: </span>“Aquele orçamento ainda está de pé?”</dt><dd><span class="so-leitor">Com o SETZ: </span><span class="comparar-tinta" data-cine="texto-tinta">O cartão mostra a etapa, o valor e há quantos dias ninguém mexe nele.</span></dd></div>
+          <div><dt><span class="so-leitor">Hoje: </span>“Alguém chamou quem parou de responder?”</dt><dd><span class="so-leitor">Com o SETZ: </span><span class="comparar-tinta" data-cine="texto-tinta">O follow-up chama, a tarefa cobra a equipe e tudo fica no histórico.</span></dd></div>
+          <div><dt><span class="so-leitor">Hoje: </span>“Ele saiu e levou os clientes no celular.”</dt><dd><span class="so-leitor">Com o SETZ: </span><span class="comparar-tinta" data-cine="texto-tinta">Conversa, proposta e valor ficam na empresa. Você só troca o responsável.</span></dd></div>
+          <div><dt><span class="so-leitor">Hoje: </span>“Como estamos neste mês?”</dt><dd><span class="so-leitor">Com o SETZ: </span><span class="comparar-tinta" data-cine="texto-tinta">Valor em aberto, ganhos e perdas na tela, ao lado do período anterior.</span></dd></div>
+          <div><dt><span class="so-leitor">Hoje: </span>“Por que a gente perdeu esse?”</dt><dd><span class="so-leitor">Com o SETZ: </span><span class="comparar-tinta" data-cine="texto-tinta">O motivo foi anotado na hora da perda e já entrou no gráfico.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Follow-up e campanhas -->
+  <section class="secao retomar">
+    <div class="contem">
+      <div class="retomar-topo">
+        <div>
+          <p class="rotulo" data-cine="surgir">Follow-up e campanhas</p>
+          <h2 data-cine="texto">Chamar de volta <em>sem virar incômodo.</em></h2>
+          <p class="apoio" data-cine="surgir">O follow-up procura quem parou de responder. A campanha leva a mesma mensagem a um grupo, aos poucos. O texto é seu ou da IA, com a sua aprovação antes de sair.</p>
+        </div>
+        <figure class="ui-figura" data-cine="surgir">
+          <div class="ui-conversa">
+            <div class="ui-mensagens" data-motion="conversa" data-motion-repetir data-intervalo="900">
+              <p class="ui-sistema" data-passo>Lia não responde há 2 dias</p>
+              <p class="ui-balao ui-balao--ia" data-passo>Oi, Lia. Aqui é a assistente virtual da loja. Conseguiu olhar o projeto da cozinha com calma?<span class="ui-balao-rodape">10:02 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+              <p class="ui-balao ui-balao--cliente" data-passo data-espera="1300">Olhei sim! Fiquei na dúvida do puxador. Posso falar com o Caio?<span class="ui-balao-rodape">10:20</span></p>
+              <p class="ui-sistema" data-passo><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg> IA pediu ajuda da equipe, 10:20</p>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+      <dl class="retomar-regras">
+        <div><dt><span class="regra-numero" data-cine="numero" data-ate="1">1</span> mensagem a cada 24 horas</dt><dd data-cine="surgir">É o máximo de mensagens automáticas por pessoa, sempre dentro do horário que você definiu.</dd></div>
+        <div><dt><span class="regra-numero" data-cine="numero" data-ate="3">3</span> palavras que encerram</dt><dd data-cine="surgir">Respondeu SAIR, PARAR ou CANCELAR, a pessoa não recebe mais.</dd></div>
+        <div><dt><span class="regra-numero" data-cine="numero" data-ate="0">0</span> envios com a IA desligada</dt><dd data-cine="surgir">Follow-up e campanhas só funcionam com a IA ligada. O quadro e as tarefas funcionam sem ela.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7. O resto do SETZ -->
+  <section class="secao resto">
+    <div class="contem resto-grade">
+      <div>
+        <p class="rotulo" data-cine="surgir">O resto do SETZ</p>
+        <h2 data-cine="texto">O funil é uma parte. <em>A conversa mora ao lado.</em></h2>
+        <p class="resto-lista" data-cine="surgir">O mesmo cliente do cartão tem <strong>conversa no WhatsApp</strong>, <strong>ficha</strong>, <strong>propostas</strong>, <strong>agendamentos</strong> e <strong>chamados</strong>. A equipe divide a caixa de entrada, <strong>agentes de IA</strong> atendem se você ligar, e o gestor recebe um <strong>resumo toda segunda às 8h</strong>.</p>
+      </div>
+      <div class="resto-foto" data-cine="paralaxe" data-cine-vel="-0.08"><div class="ui-moldura" data-cine="inclinar"><img src="../assets/telas/2x/conversa.webp" width="1676" height="1540" decoding="async" loading="lazy" alt="Conversa aberta no SETZ, com botões para assumir, transferir, pausar a IA, ver tarefas e abrir a ficha do cliente"></div></div>
+    </div>
+  </section>
+
+  <!-- 8. Perguntas -->
+  <section class="secao perguntas" id="perguntas">
+    <div class="contem">
+      <div class="perguntas-topo">
+        <div>
+          <p class="rotulo" data-cine="surgir">Perguntas</p>
+          <h2 data-cine="texto">Dúvidas de quem <em>cuida da meta.</em></h2>
+        </div>
+        <div class="busca" data-cine="surgir">
+          <label for="busca-perguntas">Procure pela palavra</label>
+          <input id="busca-perguntas" type="search" autocomplete="off" placeholder="prazo, celular, rodízio">
+          <p class="perguntas-situacao" role="status">10 perguntas</p>
+        </div>
+      </div>
+      <div class="perguntas-lista" data-cine="cascata" data-cine-passo="140"><div>
+        <details class="pergunta"><summary>Posso criar minhas próprias colunas?</summary><div>Sim. Cada quadro tem as colunas que você quiser, com prazo por etapa. Você também pode ter vários quadros.</div></details>
+        <details class="pergunta"><summary>Preciso saber programar para montar uma automação?</summary><div>Não. Você escolhe a coluna, o momento (ao entrar ou ao ficar parado) e as ações. São sete tipos de ação.</div></details>
+        <details class="pergunta"><summary>O lead entra no quadro sozinho?</summary><div>Pode entrar. O SETZ recebe leads de formulários da Meta, do Google, do TikTok e de landing pages, e guarda a origem até a compra.</div></details>
+        <details class="pergunta"><summary>Um vendedor consegue ver os leads do outro?</summary><div>Você decide. A gerência escolhe se cada pessoa vê todos os leads ou só os dela.</div></details>
+        <details class="pergunta"><summary>Como os leads são divididos entre a equipe?</summary><div>Por rodízio ou por sorteio. As filas mostram a urgência e o prazo de cada atendimento.</div></details>
+        </div><div>
+        <details class="pergunta"><summary>O funil depende da IA?</summary><div>Não. Quadro, prazos, tarefas e relatórios funcionam com a IA desligada. Follow-up e campanhas precisam dela ligada. A IA pode errar e, quando é usada, trechos da conversa vão para a OpenAI.</div></details>
+        <details class="pergunta"><summary>Vou precisar de outro número de WhatsApp?</summary><div>Não, você usa o que já tem e conecta por QR code ou código. A conexão é feita por um serviço que não é o oficial, e o WhatsApp pode bloquear um número por mau uso. As conversas são só de WhatsApp.</div></details>
+        <details class="pergunta"><summary>Dá para mexer no quadro pelo celular?</summary><div>Sim, pelo navegador, e o SETZ pode ser salvo na tela inicial. Não há aplicativo nas lojas.</div></details>
+        <details class="pergunta"><summary>Dá para saber quem alterou um negócio?</summary><div>Sim. O registro de quem mudou o quê fica guardado por 1 ano, e a gerência consulta quando precisar.</div></details>
+        <details class="pergunta"><summary>Como coloco minha equipe para usar?</summary><div>Peça uma demonstração. Não existe cadastro sozinho: cada empresa é criada pela equipe do SETZ.</div></details>
+      </div></div>
+      <div class="perguntas-vazio" hidden><p>Não achamos essa palavra aqui. A equipe responde na demonstração.</p><button type="button" class="btn btn-secundario" data-abrir-demo>Pedir demonstração</button></div>
+    </div>
+  </section>
+
+  <!-- 9. Planos: RASCUNHO, remover ou aprovar antes de publicar -->
+  <section class="secao planos" id="planos" data-rascunho-preco>
+    <div class="contem">
+      <div class="planos-topo">
+        <div>
+          <p class="rotulo" data-cine="surgir">Planos</p>
+          <h2 data-cine="texto">Três planos, <em>uma linha cada.</em></h2>
+        </div>
+        <p class="planos-aviso" data-cine="surgir">Valores em proposta. Ainda não estão à venda.</p>
+      </div>
+      <ul class="planos-lista" data-cine="holofote">
+        <li><h3>Essencial</h3><p>2.000 créditos de IA por mês</p><p class="plano-preco"><strong data-cine="numero" data-ate="197" data-prefixo="R$ ">R$ 197</strong><span>/mês</span></p><button type="button" class="btn btn-secundario" data-abrir-demo>Pedir demonstração</button></li>
+        <li><h3>Pro</h3><p>5.000 créditos de IA por mês</p><p class="plano-preco"><strong data-cine="numero" data-ate="247" data-prefixo="R$ ">R$ 247</strong><span>/mês</span></p><button type="button" class="btn btn-secundario" data-abrir-demo>Pedir demonstração</button></li>
+        <li><h3>Equipe</h3><p>12.500 créditos de IA por mês</p><p class="plano-preco"><strong data-cine="numero" data-ate="697" data-prefixo="R$ ">R$ 697</strong><span>/mês</span></p><button type="button" class="btn btn-secundario" data-abrir-demo>Pedir demonstração</button></li>
+      </ul>
+      <p class="planos-extras"><strong>Anual:</strong> paga 6 meses e leva 12. <strong>Outro número de WhatsApp:</strong> R$ 29,90 por mês. <strong>Créditos avulsos:</strong> 1.000 por R$ 39,90, 3.000 por R$ 89,90 e 10.000 por R$ 199,90.</p>
+    </div>
+  </section>
+
+  <!-- 10. Faixa final -->
+  <section class="final">
+    <div class="luz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="contem final-texto">
+      <h2 data-cine="texto">Tem lead parado agora. <em>Vamos achar qual?</em></h2>
+      <p data-cine="surgir">Mostre as etapas da sua venda para a equipe do SETZ e veja o quadro montado com elas.</p>
+      <div class="acoes">
+        <button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima"><span class="cine-ima-rotulo">Pedir demonstração</span></button>
+        <a class="btn btn-secundario" data-entrar href="https://setz-principal.vercel.app">Entrar no SETZ</a>
+        <a class="btn btn-fantasma" data-whatsapp hidden>Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contem rodape-linha">
+    <img src="../assets/logos/SETZ_Logo_Principal_Mist-Lime_v1.2.svg" alt="SETZ" width="132" height="28">
+    <nav aria-label="Rodapé"><a href="../privacidade/">Privacidade</a><a href="https://setz-principal.vercel.app/termos">Termos</a><a data-entrar href="https://setz-principal.vercel.app">Entrar</a></nav>
+    <p>As telas marcadas como exemplo ilustrativo usam dados fictícios.</p>
+  </div>
+</footer>
+</body>
+</html>

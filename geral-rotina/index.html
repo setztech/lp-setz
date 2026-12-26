@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro" data-raiz="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O WhatsApp da empresa, organizado para vender | SETZ</title><meta name="description" content="O SETZ junta conversas de WhatsApp, funil, tarefas, agentes de IA, campanhas e números numa rotina só. Pelo navegador, no computador e no celular.">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<meta name="theme-color" content="#101114">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/ui.css"><link rel="stylesheet" href="../assets/cinema.css"><link rel="stylesheet" href="pagina.css">
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/SplitText.min.js" defer></script>
+<script src="../assets/vendor/CustomEase.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
+<script src="../assets/config.js" defer></script><script src="../assets/site.js" defer></script><script src="../assets/motions.js" defer></script><script src="../assets/cinema.js" defer></script><script src="pagina.js" defer></script>
+</head>
+<body data-cine-abertura data-cine-progresso data-cine-grao>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="ui-i-assumir" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="ui-i-pessoa" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="ui-i-visto" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="ui-i-clipe" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="ui-i-enviar" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+  <symbol id="ui-i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="ui-i-mensagem" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="ui-i-gatilho" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></symbol>
+  <symbol id="ui-i-tarefas" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+  <symbol id="i-funil" viewBox="0 0 24 24"><path d="M4 4v16M4 4h4v12H4M10 4h4v8h-4zM16 4h4v15h-4z"/></symbol>
+  <symbol id="i-agente" viewBox="0 0 24 24"><path d="M12 8V4M8 4h8"/><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 13v2M15 13v2M2 14h2M20 14h2"/></symbol>
+  <symbol id="i-campanha" viewBox="0 0 24 24"><path d="m3 11 18-6v14L3 14Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-numeros" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-8"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  <symbol id="r-clinica" viewBox="0 0 24 24"><path d="M5 3v5a5 5 0 0 0 10 0V3M3.5 3h3M13.500 3h3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></symbol>
+  <symbol id="r-imovel" viewBox="0 0 24 24"><path d="M4 21V10l8-7 8 7v11ZM10 21v-6h4v6"/></symbol>
+  <symbol id="r-loja" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 7l2-4h14l2 4a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M9 21v-6h6v6"/></symbol>
+  <symbol id="r-escola" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5ZM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></symbol>
+  <symbol id="r-beleza" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.100 15.900M14.500 14.500 20 20M8.100 8.100 12 12"/></symbol>
+  <symbol id="r-comida" viewBox="0 0 24 24"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M20 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="r-oficina" viewBox="0 0 24 24"><path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.800-3.800a6 6 0 0 1-7.900 7.900l-6.900 6.900a2.100 2.100 0 0 1-3-3l6.900-6.900a6 6 0 0 1 7.900-7.900Z"/></symbol>
+  <symbol id="r-academia" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9.500v5M21 9.500v5M6 12h12"/></symbol>
+  <symbol id="r-escritorio" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="r-obra" viewBox="0 0 24 24"><path d="M3 19h18M5 19v-3a7 7 0 0 1 14 0v3M10 9.300V5h4v4.300"/></symbol>
+  <symbol id="r-viagem" viewBox="0 0 24 24"><path d="M21 3 3 10.500l6.500 3L13 20.500ZM9.500 13.500 21 3"/></symbol>
+  <symbol id="r-orcamento" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6ZM14 2v5h5M9.500 12h6M9.500 16h6"/></symbol>
+</svg>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo" data-cine-nav>
+  <a class="topo-logo" href="#inicio"><img src="../assets/logos/SETZ_Logo_Principal_Mist-Lime_v1.2.svg" alt="SETZ" width="132" height="28"></a>
+  <nav class="topo-nav" aria-label="Seções"><a href="#passeio">Rotina</a><a href="#ciclo">Ciclo</a><a href="#ia">IA</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a></nav>
+  <div class="topo-acoes"><a data-entrar href="https://setz-principal.vercel.app">Entrar</a><button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima">Pedir demonstração</button></div>
+  <details class="topo-menu">
+    <summary><span class="so-leitor">Menu</span></summary>
+    <nav aria-label="Menu"><a href="#passeio">Rotina</a><a href="#ciclo">Ciclo</a><a href="#ia">IA</a><a href="#preco">Preço</a><a href="#perguntas">Perguntas</a><a data-entrar href="https://setz-principal.vercel.app">Entrar</a><button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima">Pedir demonstração</button></nav>
+  </details>
+</header>
+
+<main id="conteudo">
+  <section class="heroi cine-cena" id="inicio">
+    <div data-cine="luz" data-cine-cor="violet" aria-hidden="true"></div>
+    <div class="contem" data-recua>
+      <p class="rotulo" data-cine="surgir">CRM de atendimento e vendas</p>
+      <h1 class="gigante" data-cine="texto">O WhatsApp da empresa, <span class="acento">organizado para vender.</span></h1>
+      <p class="heroi-apoio" data-cine="surgir">Do primeiro oi ao resumo de <span class="junto">segunda-feira</span>, conversa, funil, tarefa e número ficam no mesmo lugar.</p>
+      <form class="barra-tel" data-abrir-demo data-telefone-de="#telefone-heroi">
+        <label class="so-leitor" for="telefone-heroi">Seu telefone com DDD</label>
+        <input id="telefone-heroi" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="25" placeholder="(00) 00000-0000">
+        <button type="submit" class="btn btn-primario" data-cine="ima">Pedir demonstração</button>
+      </form>
+      <a class="btn btn-claro" data-whatsapp hidden>Falar no WhatsApp</a>
+      <p class="rotulo heroi-nota" data-cine="surgir">Pelo navegador · No computador e no celular</p>
+    </div>
+  </section>
+
+  <section class="ramos" aria-labelledby="titulo-ramos">
+    <div class="faixa" data-cine="faixa" data-cine-duracao="64">
+      <ul class="cine-faixa-lista faixa-grupo">
+        <li class="ficha ficha--mist"><svg class="ui-icone" aria-hidden="true"><use href="#r-clinica"/></svg>Clínica</li>
+        <li class="ficha ficha--contorno"><svg class="ui-icone" aria-hidden="true"><use href="#r-imovel"/></svg>Imobiliária</li>
+        <li class="ficha ficha--lime"><svg class="ui-icone" aria-hidden="true"><use href="#r-loja"/></svg>Loja</li>
+        <li class="ficha ficha--mist"><svg class="ui-icone" aria-hidden="true"><use href="#r-escola"/></svg>Escola</li>
+        <li class="ficha ficha--contorno"><svg class="ui-icone" aria-hidden="true"><use href="#r-beleza"/></svg>Salão de beleza</li>
+        <li class="ficha ficha--lime"><svg class="ui-icone" aria-hidden="true"><use href="#r-comida"/></svg>Restaurante</li>
+      </ul>
+    </div>
+    <div class="faixa-volta"><div class="faixa" data-cine="faixa" data-cine-duracao="76">
+      <ul class="cine-faixa-lista faixa-grupo">
+        <li class="ficha ficha--contorno"><svg class="ui-icone" aria-hidden="true"><use href="#r-oficina"/></svg>Oficina</li>
+        <li class="ficha ficha--lime"><svg class="ui-icone" aria-hidden="true"><use href="#r-academia"/></svg>Academia</li>
+        <li class="ficha ficha--mist"><svg class="ui-icone" aria-hidden="true"><use href="#r-escritorio"/></svg>Escritório</li>
+        <li class="ficha ficha--contorno"><svg class="ui-icone" aria-hidden="true"><use href="#r-obra"/></svg>Construção</li>
+        <li class="ficha ficha--lime"><svg class="ui-icone" aria-hidden="true"><use href="#r-viagem"/></svg>Turismo</li>
+        <li class="ficha ficha--mist"><svg class="ui-icone" aria-hidden="true"><use href="#r-orcamento"/></svg>Quem vende por orçamento</li>
+      </ul>
+    </div></div>
+    <div class="contem">
+      <h2 class="ramos-frase" id="titulo-ramos" data-cine="texto-tinta">Você chama de produto, serviço, projeto ou imóvel. <span class="acento">O SETZ passa a chamar também.</span></h2>
+    </div>
+  </section>
+
+  <section class="passeio" id="passeio" data-tema="claro">
+    <div class="contem passeio-abre">
+      <p class="rotulo" data-cine="surgir">Um dia dentro do SETZ</p>
+      <h2 class="grande" data-cine="texto-tinta">Seis telas abertas. <span class="acento">Uma rotina só.</span></h2>
+      <p class="role" data-cine="surgir">Role para explorar <svg class="ui-icone" aria-hidden="true"><use href="#i-seta"/></svg></p>
+    </div>
+    <div class="contem passeio-corpo" data-abas>
+      <div class="palco" data-palco>
+        <div class="palco-abas" role="tablist" aria-label="Partes do SETZ">
+          <button type="button" role="tab" id="aba-0" aria-controls="tela-0" aria-selected="true"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-mensagem"/></svg>Conversas</button>
+          <button type="button" role="tab" id="aba-1" aria-controls="tela-1" aria-selected="false"><svg class="ui-icone" aria-hidden="true"><use href="#i-funil"/></svg>Funil</button>
+          <button type="button" role="tab" id="aba-2" aria-controls="tela-2" aria-selected="false"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-tarefas"/></svg>Tarefas</button>
+          <button type="button" role="tab" id="aba-3" aria-controls="tela-3" aria-selected="false"><svg class="ui-icone" aria-hidden="true"><use href="#i-agente"/></svg>Agentes</button>
+          <button type="button" role="tab" id="aba-4" aria-controls="tela-4" aria-selected="false"><svg class="ui-icone" aria-hidden="true"><use href="#i-campanha"/></svg>Campanhas</button>
+          <button type="button" role="tab" id="aba-5" aria-controls="tela-5" aria-selected="false"><svg class="ui-icone" aria-hidden="true"><use href="#i-numeros"/></svg>Números</button>
+        </div>
+        <div data-cine="surgir"><div class="palco-cena" data-cine="inclinar" data-cine-graus="2.5"></div></div>
+      </div>
+      <div class="etapas">
+      <article class="etapa" data-etapa>
+        <div class="etapa-texto" data-cine="cascata" data-cine-passo="110">
+          <p class="rotulo">Conversas</p>
+          <h3>Todo mundo na mesma conversa.</h3>
+          <p class="etapa-corpo">O WhatsApp da empresa abre para a equipe inteira, com mais de um número se precisar. Dá para ver quem está com cada cliente: a IA, uma pessoa ou ninguém ainda.</p>
+          <ul class="fios"><li>Assumir, transferir ou devolver para a IA</li><li>Nota interna que o cliente não vê</li><li>Resposta pronta com a tecla /</li></ul>
+        </div>
+        <div class="tela-lugar" data-cine="surgir">
+        <figure class="ui-figura tela" id="tela-0" role="tabpanel">
+          <div class="ui-moldura ui-moldura--barra" data-motion="passeio" data-motion-repetir data-intervalo="3400" data-pontos='[{"x":0,"y":0,"z":1,"texto":"A conversa com a cara que a equipe já conhece"},{"x":0,"y":0,"z":1.5,"texto":"Assumir, transferir ou pausar a IA, tudo no topo"},{"x":100,"y":46,"z":1.4,"texto":"Cada resposta da IA pode ser marcada como boa ou corrigida"}]'>
+            <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · conversas</span></div>
+            <div class="ui-passeio-janela" style="--ui-proporcao: 1676 / 1040"><img src="../assets/telas/2x/conversa.webp" width="1676" height="1540" decoding="async" alt="Conversa aberta no SETZ, com os botões Assumir, Transferir e Pausar IA e as respostas da IA em verde"></div>
+            <p class="ui-passeio-legenda">A conversa com a cara que a equipe já conhece</p>
+          </div>
+        </figure>
+        </div>
+      </article>
+      <article class="etapa" data-etapa>
+        <div class="etapa-texto" data-cine="cascata" data-cine-passo="110">
+          <p class="rotulo">Funil</p>
+          <h3>Cada venda sabe onde está.</h3>
+          <p class="etapa-corpo">O pedido sai da conversa e vira cartão. A equipe arrasta de coluna em coluna, e o cartão parado avisa há quantos dias está ali.</p>
+          <ul class="fios"><li>Vários quadros, com as suas colunas</li><li>Prazo por etapa e motivo da perda</li><li>Automações montadas sem programar</li></ul>
+        </div>
+        <div class="tela-lugar" data-cine="surgir">
+        <figure class="ui-figura tela" id="tela-1" role="tabpanel">
+          <div class="ui-moldura ui-moldura--barra">
+            <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · funil</span></div>
+            <div class="ui-corpo">
+            <div class="ui-topo"><p class="ui-topo-titulo">Quadro comercial</p></div>
+            <div class="ui-quadro" data-motion="quadro" data-motion-repetir>
+            <div class="ui-coluna" data-coluna="novo">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Novo lead</p><span class="ui-coluna-contagem">3</span><span class="ui-coluna-total" data-total="5500">R$ 5.500</span></div>
+              <div class="ui-coluna-lista">
+              <article class="ui-cartao" data-valor="2400"><p class="ui-cartao-nome">Lia</p><p class="ui-cartao-valor">R$ 2.400</p><span class="ui-avatar ui-avatar--electric">L</span><p class="ui-cartao-etiqueta">Orçamento</p></article>
+              <article class="ui-cartao" data-valor="1900"><p class="ui-cartao-nome">Caio</p><p class="ui-cartao-valor">R$ 1.900</p><span class="ui-avatar ui-avatar--steel">C</span><p class="ui-cartao-etiqueta">Indicação</p></article>
+              <article class="ui-cartao" data-valor="1200"><p class="ui-cartao-nome">Rui</p><p class="ui-cartao-valor">R$ 1.200</p><span class="ui-avatar ui-avatar--violet">R</span><p class="ui-cartao-etiqueta">Anúncio</p></article>
+              </div>
+            </div>
+            <div class="ui-coluna" data-coluna="proposta">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Proposta</p><span class="ui-coluna-contagem">2</span><span class="ui-coluna-total" data-total="7900">R$ 7.900</span></div>
+              <div class="ui-coluna-lista">
+              <article class="ui-cartao" data-valor="4800" data-mover-para="negociacao"><p class="ui-cartao-nome">Beto</p><p class="ui-cartao-valor">R$ 4.800</p><span class="ui-avatar ui-avatar--violet">B</span><p class="ui-cartao-etiqueta">Contrato anual</p></article>
+              <article class="ui-cartao ui-cartao--parado" data-valor="3100"><p class="ui-cartao-nome">Ana</p><p class="ui-cartao-valor">R$ 3.100</p><span class="ui-avatar ui-avatar--steel">A</span><p class="ui-cartao-etiqueta">Retorno</p><p class="ui-cartao-prazo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-relogio"/></svg> Parado há 4 dias</p></article>
+              </div>
+            </div>
+            <div class="ui-coluna" data-coluna="negociacao">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Negociação</p><span class="ui-coluna-contagem">1</span><span class="ui-coluna-total" data-total="5600">R$ 5.600</span></div>
+              <div class="ui-coluna-lista">
+              <article class="ui-cartao" data-valor="5600"><p class="ui-cartao-nome">Nina</p><p class="ui-cartao-valor">R$ 5.600</p><span class="ui-avatar ui-avatar--lime">N</span><p class="ui-cartao-etiqueta">Contrato anual</p></article>
+              </div>
+            </div>
+            <div class="ui-coluna ui-coluna--ganho" data-coluna="ganho">
+              <div class="ui-coluna-topo"><p class="ui-coluna-titulo">Ganho</p><span class="ui-coluna-contagem">2</span><span class="ui-coluna-total" data-total="4100">R$ 4.100</span></div>
+              <div class="ui-coluna-lista">
+              <article class="ui-cartao" data-valor="3200"><p class="ui-cartao-nome">Rui</p><p class="ui-cartao-valor">R$ 3.200</p><span class="ui-avatar ui-avatar--violet">R</span><p class="ui-cartao-etiqueta">Orçamento</p></article>
+              <article class="ui-cartao" data-valor="900"><p class="ui-cartao-nome">Lia</p><p class="ui-cartao-valor">R$ 900</p><span class="ui-avatar ui-avatar--electric">L</span><p class="ui-cartao-etiqueta">Serviço avulso</p></article>
+              </div>
+            </div>
+            </div>
+            <p class="quadro-regra"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-gatilho"/></svg> Parou 2 dias em Proposta: criar tarefa para Caio</p>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="etapa" data-etapa>
+        <div class="etapa-texto" data-cine="cascata" data-cine-passo="110">
+          <p class="rotulo">Tarefas</p>
+          <h3>O combinado ganha dono e hora.</h3>
+          <p class="etapa-corpo">&ldquo;Depois eu ligo&rdquo; vira tarefa com prazo, responsável e lugar no calendário. As conversas novas são divididas por rodízio ou sorteio.</p>
+          <ul class="fios"><li>Filas em ordem de urgência</li><li>Calendário da equipe</li><li>Você escolhe quem vê todos os leads</li></ul>
+        </div>
+        <div class="tela-lugar" data-cine="surgir">
+        <figure class="ui-figura tela" id="tela-2" role="tabpanel">
+          <div class="ui-moldura ui-moldura--barra">
+            <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · tarefas</span></div>
+            <div class="ui-corpo">
+            <div class="ui-topo"><p class="ui-topo-titulo">Semana da equipe</p></div>
+            <ol class="semana"><li class="semana-dia"><span>seg</span><span class="semana-numero">21</span><span>4 tarefas</span></li><li class="semana-dia"><span>ter</span><span class="semana-numero">22</span><span>2 tarefas</span></li><li class="semana-dia eh-hoje"><span>qua</span><span class="semana-numero">23</span><span>6 tarefas</span></li><li class="semana-dia"><span>qui</span><span class="semana-numero">24</span><span>3 tarefas</span></li><li class="semana-dia"><span>sex</span><span class="semana-numero">25</span><span>1 tarefa</span></li></ol>
+            <div class="tarefas-dupla">
+              <div class="tarefas-lista" data-motion="conversa" data-motion-repetir data-intervalo="350">
+                <div data-passo><div class="ui-tarefa ui-tarefa--atrasada"><span class="ui-tarefa-marca"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span><p class="ui-tarefa-texto"><span class="ui-tarefa-nome">Ligar para Rui sobre a proposta</span><span class="ui-tarefa-prazo">Venceu ontem</span></p><span class="ui-avatar ui-avatar--electric">C</span></div></div>
+                <div data-passo><div class="ui-tarefa"><span class="ui-tarefa-marca"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span><p class="ui-tarefa-texto"><span class="ui-tarefa-nome">Enviar contrato para Nina</span><span class="ui-tarefa-prazo">Hoje, 15h</span></p><span class="ui-avatar ui-avatar--violet">A</span></div></div>
+                <div data-passo><div class="ui-tarefa ui-tarefa--feita"><span class="ui-tarefa-marca"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span><p class="ui-tarefa-texto"><span class="ui-tarefa-nome">Confirmar visita com Lia</span><span class="ui-tarefa-prazo">Hoje, 10h</span></p><span class="ui-avatar ui-avatar--violet">A</span></div></div>
+              </div>
+              <div>
+                <p class="ui-titulo">Fila de vendas</p>
+                <ol class="ui-fila">
+                  <li class="ui-fila-pessoa"><span class="ui-avatar ui-avatar--violet">A</span><span class="ui-fila-nome">Ana</span><span class="ui-fila-carga">4 conversas</span></li>
+                  <li class="ui-fila-pessoa eh-proximo"><span class="ui-avatar ui-avatar--electric">C</span><span class="ui-fila-nome">Caio</span><span class="ui-fila-carga">Recebe a próxima</span></li>
+                  <li class="ui-fila-pessoa"><span class="ui-avatar ui-avatar--steel">N</span><span class="ui-fila-nome">Nina</span><span class="ui-fila-carga">3 conversas</span></li>
+                </ol>
+              </div>
+            </div>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="etapa" data-etapa>
+        <div class="etapa-texto" data-cine="cascata" data-cine-passo="110">
+          <p class="rotulo">Agentes</p>
+          <h3>Cada assunto com quem entende.</h3>
+          <p class="etapa-corpo">Você monta até 10 agentes de IA, com nome, rosto, jeito de falar e assunto. Um passa a conversa para o outro sem interromper o cliente.</p>
+          <ul class="fios"><li>Modelos prontos para vendas, financeiro, suporte e recepção</li><li>Entende áudio e imagem</li><li>Simulador para testar antes de publicar</li></ul>
+        </div>
+        <div class="tela-lugar" data-cine="surgir">
+        <figure class="ui-figura tela" id="tela-3" role="tabpanel">
+          <div class="ui-moldura ui-moldura--barra" data-motion="passeio" data-motion-repetir data-intervalo="3400" data-pontos='[{"x":0,"y":0,"z":1,"texto":"Todos os agentes da empresa numa lista"},{"x":0,"y":23,"z":1.7,"texto":"Cada um com nome, rosto e assunto"},{"x":100,"y":100,"z":1.35,"texto":"Você escolhe quem atende em cada número"}]'>
+            <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · agentes de IA</span></div>
+            <div class="ui-passeio-janela" style="--ui-proporcao: 2380 / 1280"><img src="../assets/telas/2x/agentes.webp" width="2380" height="1280" decoding="async" loading="lazy" alt="Lista de agentes do SETZ, com Assistente, Recepção e Financeiro, e a escolha de quem atende em cada caixa"></div>
+            <p class="ui-passeio-legenda">Todos os agentes da empresa numa lista</p>
+          </div>
+        </figure>
+        </div>
+      </article>
+      <article class="etapa" data-etapa>
+        <div class="etapa-texto" data-cine="cascata" data-cine-passo="110">
+          <p class="rotulo">Campanhas</p>
+          <h3>Um aviso para muitos, sem pressa.</h3>
+          <p class="etapa-corpo">A mesma mensagem vai para um grupo de clientes e sai aos poucos, no seu horário. Quem parou de responder também recebe um lembrete.</p>
+          <ul class="fios"><li>Texto seu ou escrito pela IA, com aprovação</li><li>Limite por dia, e só com a IA ligada</li><li>SAIR, PARAR ou CANCELAR encerra</li></ul>
+        </div>
+        <div class="tela-lugar" data-cine="surgir">
+        <figure class="ui-figura tela" id="tela-4" role="tabpanel">
+          <div class="ui-moldura ui-moldura--barra">
+            <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · campanhas</span></div>
+            <div class="ui-corpo campanha">
+            <div class="ui-topo"><p class="ui-topo-titulo">Aviso de revisão anual</p></div>
+            <p class="ui-apoio">Para quem fez serviço há 12 meses</p>
+            <p class="ui-balao ui-balao--pessoa campanha-texto">Oi, Nina. Já faz um ano da última revisão. Quer deixar a próxima marcada?<span class="ui-balao-rodape">Responda SAIR para não receber mais</span></p>
+            <div class="campanha-ritmo" data-motion="barras" data-motion-repetir>
+              <p class="ui-titulo">Saindo aos poucos</p>
+              <div class="ui-grafico-barras" role="img" aria-label="Envios por hora, das 9h às 17h, sempre em quantidade parecida">
+                <span class="ui-barra" style="--v:52"></span><span class="ui-barra" style="--v:58"></span><span class="ui-barra" style="--v:50"></span><span class="ui-barra" style="--v:61"></span><span class="ui-barra" style="--v:54"></span><span class="ui-barra eh-destaque" style="--v:66" data-rotulo="agora"></span><span class="ui-barra eh-zero" style="--v:0"></span><span class="ui-barra eh-zero" style="--v:0"></span><span class="ui-barra eh-zero" style="--v:0"></span>
+              </div>
+              <div class="ui-eixo"><span>9h</span><span>13h</span><span>17h</span></div>
+            </div>
+            <div class="ui-numeros">
+              <div class="ui-numero"><span class="ui-numero-rotulo">Na lista</span><span class="ui-numero-valor ui-numero-valor--medio">120</span></div>
+              <div class="ui-numero"><span class="ui-numero-rotulo">Enviadas</span><span class="ui-numero-valor ui-numero-valor--medio" data-motion="contador" data-motion-repetir data-ate="74">74</span></div>
+              <div class="ui-numero"><span class="ui-numero-rotulo">Responderam</span><span class="ui-numero-valor ui-numero-valor--medio" data-motion="contador" data-motion-repetir data-ate="19">19</span></div>
+            </div>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="etapa" data-etapa>
+        <div class="etapa-texto" data-cine="cascata" data-cine-passo="110">
+          <p class="rotulo">Números</p>
+          <h3>A conta chega pronta.</h3>
+          <p class="etapa-corpo">Conversas, funil, equipe e IA em oito áreas, sempre comparando com o período anterior. Dá para ver o que saiu por produto, por pessoa e por origem.</p>
+          <ul class="fios"><li>Origem de cada lead, até a compra</li><li>Resultado por responsável</li><li>Resumo toda segunda, às 8h, no WhatsApp</li></ul>
+        </div>
+        <div class="tela-lugar" data-cine="surgir">
+        <figure class="ui-figura tela" id="tela-5" role="tabpanel">
+          <div class="ui-moldura ui-moldura--barra" data-motion="passeio" data-motion-repetir data-intervalo="3400" data-pontos='[{"x":0,"y":0,"z":1,"texto":"Oito áreas, do atendimento ao uso da IA"},{"x":0,"y":45,"z":1.45,"texto":"O dia com mais conversas aparece em destaque"},{"x":100,"y":17,"z":1.6,"texto":"Quanto do que entrou no funil foi ganho"}]'>
+            <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · Dashboard</span></div>
+            <div class="ui-passeio-janela" style="--ui-proporcao: 1200 / 700"><img src="../assets/telas/2x/painel-miolo.webp" width="2380" height="1540" decoding="async" loading="lazy" alt="Dashboard do SETZ com oito áreas no topo, conversas por dia em barras e taxa de ganho em arco"></div>
+            <p class="ui-passeio-legenda">Oito áreas, do atendimento ao uso da IA</p>
+          </div>
+        </figure>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="virada-fundo" data-tema="claro">
+    <section class="virada cine-cena" data-tema="escuro" data-cine="cortina" aria-labelledby="titulo-virada">
+      <div data-cine="luz" data-cine-cor="violet" aria-hidden="true"></div>
+      <div class="contem">
+        <p class="rotulo" data-cine="surgir">O começo do dia</p>
+        <h2 class="grande" id="titulo-virada" data-cine="texto">Quatro olhares. <span class="acento">O dia fica claro.</span></h2>
+      </div>
+    </section>
+  </div>
+  <section class="olhares" data-cine="camera" aria-label="O Dashboard em quatro olhares">
+    <div class="cine-camera-quadro">
+      <img src="../assets/telas/2x/painel-funil.webp" width="2340" height="1470" decoding="async" loading="lazy" alt="Dashboard do SETZ: ninguém aguardando, primeira resposta em 27 segundos, funil de Novo lead a Ganho e Perdido e um pedido com prazo vencido">
+    </div>
+    <ol class="cine-focos">
+      <li data-foco="2,1.8,23.7,30"><h3>Ninguém esperando.</h3><p>O primeiro número do dia: quantas conversas ainda aguardam resposta. Aqui, zero.</p></li>
+      <li data-foco="26.9,1.8,23.8,30"><h3>1ª resposta em 27 s.</h3><p>Quanto tempo o cliente levou para ouvir o primeiro oi de volta, numa régua de rápida a lenta.</p></li>
+      <li data-foco="2,33.8,59.9,65.6"><h3>O funil, etapa por etapa.</h3><p>De Novo lead a Ganho e Perdido: quantos estão em cada ponto e quantos seguem adiante.</p></li>
+      <li data-foco="63.1,33.8,36.9,28"><h3>1 pedido com prazo vencido.</h3><p>O que passou da hora aparece separado, em Precisa de atenção. É por ele que o dia começa.</p></li>
+    </ol>
+  </section>
+
+  <section class="ciclo" id="ciclo">
+    <div class="contem">
+      <p class="rotulo" data-cine="surgir">O ciclo do SETZ</p>
+      <h2 class="grande" data-cine="texto">Começa com um oi à noite. <span class="acento">Termina na segunda, às 8h.</span></h2>
+      <div class="ciclo-trilha" data-ciclo data-cine="desenhar">
+        <div class="ciclo-desenho" aria-hidden="true">
+          <svg class="ciclo-linha" viewBox="0 0 1232 160" preserveAspectRatio="none"><path data-cine-fixo d="M-1056 40C-968 40 -968 120 -880 120C-792 120 -792 40 -704 40C-616 40 -616 120 -528 120C-440 120 -440 40 -352 40C-264 40 -264 120 -176 120C-88 120 -88 40 0 40C88 40 88 120 176 120C264 120 264 40 352 40C440 40 440 120 528 120C616 120 616 40 704 40C792 40 792 120 880 120C968 120 968 40 1056 40C1144 40 1144 120 1232 120C1320 120 1320 40 1408 40C1496 40 1496 120 1584 120C1672 120 1672 40 1760 40C1848 40 1848 120 1936 120C2024 120 2024 40 2112 40C2200 40 2200 120 2288 120C2376 120 2376 40 2464 40"/><path class="ciclo-aceso" d="M-352 40C-264 40 -264 120 -176 120C-88 120 -88 40 0 40C88 40 88 120 176 120C264 120 264 40 352 40C440 40 440 120 528 120C616 120 616 40 704 40C792 40 792 120 880 120C968 120 968 40 1056 40C1144 40 1144 120 1232 120C1320 120 1320 40 1408 40C1496 40 1496 120 1584 120"/></svg>
+          <span class="ciclo-prumo"></span>
+          <span class="ciclo-luz"></span>
+        </div>
+        <ol class="momentos">
+        <li class="momento" style="--i:0"><p class="momento-hora" data-ate="14" data-prefixo="22h">22h14</p><h3>Chega o primeiro oi.</h3><p>A loja está fechada. Com a IA ligada, o cliente recebe resposta e sabe que fala com uma assistente virtual.</p></li>
+        <li class="momento" style="--i:1"><p class="momento-hora" data-ate="16" data-prefixo="22h">22h16</p><h3>O pedido ganha ficha.</h3><p>Contato, origem e assunto ficam anotados. O cartão já está no funil.</p></li>
+        <li class="momento" style="--i:2"><p class="momento-hora" data-ate="5" data-prefixo="8h0">8h05</p><h3>A equipe assume.</h3><p>Ana chega, abre o SETZ, lê a conversa inteira e continua de onde a IA parou.</p></li>
+        <li class="momento" style="--i:3"><p class="momento-hora" data-ate="30" data-prefixo="14h">14h30</p><h3>Sai a proposta.</h3><p>O valor fica registrado e a tarefa de retorno já tem prazo.</p></li>
+        <li class="momento" style="--i:4"><p class="momento-hora" data-ate="10" data-prefixo="qui " data-sufixo="h">qui 10h</p><h3>O silêncio é lembrado.</h3><p>O cliente parou de responder. O SETZ chama de novo, ele volta e a compra é registrada.</p></li>
+        <li class="momento" style="--i:5"><p class="momento-hora" data-ate="8" data-prefixo="seg " data-sufixo="h">seg 8h</p><h3>A semana chega resumida.</h3><p>O gestor recebe os números no próprio WhatsApp. E o ciclo recomeça.</p></li>
+        </ol>
+      </div>
+      <p class="t-apoio t-suave">Horários de exemplo, para mostrar a ordem das coisas.</p>
+    </div>
+  </section>
+
+  <section class="ia" id="ia" data-tema="claro" data-cine="cortina">
+    <div class="contem">
+      <p class="rotulo" data-cine="surgir">Inteligência artificial com limite</p>
+      <h2 class="grande" data-cine="texto-tinta">A IA adianta a conversa. <span class="acento">A decisão continua sua.</span></h2>
+      <div class="ia-corpo">
+        <figure class="ui-figura" data-cine="surgir">
+          <div class="ui-conversa" data-motion="conversa" data-intervalo="1000">
+            <div class="ui-conversa-topo">
+              <span class="ui-avatar ui-avatar--violet">B</span>
+              <div class="ui-conversa-quem"><p class="ui-conversa-nome">Beto</p><p class="ui-conversa-dados">(00) 90000-0101 <span class="ui-estado" data-estado="ia">IA atendendo</span></p></div>
+              <span class="ui-botao ui-botao--principal"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-assumir"/></svg> Assumir</span>
+            </div>
+            <div class="ui-mensagens">
+              <p class="ui-balao ui-balao--cliente" data-passo>Boa noite! Vocês fazem manutenção de ar-condicionado?<span class="ui-balao-rodape">22:14</span></p>
+              <p class="ui-balao ui-balao--ia" data-passo>Boa noite, Beto. Sou a assistente virtual da empresa. Fazemos sim: R$&nbsp;180,00 por aparelho, pela tabela vigente.<span class="ui-balao-rodape">22:14 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+              <p class="ui-balao ui-balao--cliente" data-passo>São 6 aparelhos. Tem desconto?<span class="ui-balao-rodape">22:15</span></p>
+              <p class="ui-balao ui-balao--ia" data-passo>Desconto quem combina é a equipe. Ela volta às 8h e já vai encontrar o seu pedido anotado.<span class="ui-balao-rodape">22:15 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+              <p class="ui-sistema" data-passo data-estado="aguardando"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg> IA pediu ajuda da equipe, 22:15</p>
+              <p class="ui-sistema" data-passo data-estado="pessoa"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-pessoa"/></svg> Ana assumiu o atendimento, 8:05</p>
+              <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Ana</span>Bom dia, Beto. Para 6 aparelhos eu preparo uma proposta ainda hoje.<span class="ui-balao-rodape">8:06 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+            </div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+        <div>
+          <ul class="fios fios--grandes" data-cine="cascata" data-cine-passo="140">
+            <li>Diz sempre que é assistente virtual.</li>
+            <li>Informa o preço da sua tabela. Não inventa valor nem prazo, e não negocia.</li>
+            <li>Chama uma pessoa quando o cliente pede.</li>
+            <li>Para no limite de respostas e de gasto que você definir.</li>
+          </ul>
+          <p class="t-suave" data-cine="surgir">Mesmo assim, a IA pode errar. Por isso o SETZ tem simulador antes de publicar, botão para corrigir cada resposta e botão para pausar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="regras" aria-labelledby="titulo-regras">
+    <div class="contem">
+      <h2 class="grande" id="titulo-regras" data-cine="texto">Números que são regra, <span class="acento">não promessa.</span></h2>
+      <dl class="regras-lista">
+        <div><dt><span data-cine="numero" data-ate="10">10</span></dt><dd>agentes de IA por empresa, no máximo. Cada um com nome, rosto e assunto.</dd></div>
+        <div><dt><span data-cine="numero" data-ate="8">8</span></dt><dd>áreas no Dashboard, da visão geral ao uso da IA.</dd></div>
+        <div><dt><span data-cine="numero" data-ate="24" data-sufixo="h">24h</span></dt><dd>entre uma mensagem automática e outra para a mesma pessoa.</dd></div>
+        <div><dt><span data-cine="numero" data-ate="1" data-sufixo=" ano">1 ano</span></dt><dd>de registro de quem mudou o quê dentro da empresa.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="aparelhos" data-tema="claro" data-cine="cortina" aria-labelledby="titulo-aparelhos">
+    <div class="contem">
+      <div class="aparelhos-abre">
+        <h2 class="grande" id="titulo-aparelhos" data-cine="texto">Abre no navegador. <span class="acento">Cabe no bolso.</span></h2>
+        <p data-cine="surgir">Não há aplicativo nas lojas nem nada para instalar. No celular, você salva o SETZ na tela inicial e ele avisa com som próprio quando chega mensagem.</p>
+      </div>
+      <div class="aparelhos-cena">
+        <div class="computador" data-cine="surgir"><div class="ui-moldura ui-moldura--barra" data-cine="inclinar" data-cine-graus="3">
+          <div class="ui-moldura-barra"><span class="ui-pontos" aria-hidden="true"></span><span>SETZ · clientes</span></div>
+          <img src="../assets/telas/clientes-lista.jpg" width="1200" height="468" loading="lazy" alt="Lista de clientes do SETZ com nome, telefone, tipo, serviços e o botão Baixar planilha">
+          <p class="ui-passeio-legenda">Contato, etiquetas, compras e histórico na mesma ficha.</p>
+        </div></div>
+        <figure class="ui-figura celular" data-cine="paralaxe" data-cine-vel="-0.1">
+          <div class="ui-conversa" data-motion="conversa" data-intervalo="1000">
+            <div class="ui-conversa-topo"><span class="ui-avatar ui-avatar--electric">L</span><div class="ui-conversa-quem"><p class="ui-conversa-nome">Lia</p><p class="ui-conversa-dados"><span class="ui-estado" data-estado="pessoa">Humano atendendo</span></p></div></div>
+            <div class="ui-mensagens">
+              <p class="ui-balao ui-balao--cliente" data-passo>Consegue me atender ainda hoje?<span class="ui-balao-rodape">16:40</span></p>
+              <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Caio</span>Consigo, Lia. 17h30 fica bom?<span class="ui-balao-rodape">16:41 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+              <p class="ui-balao ui-balao--cliente" data-passo>Perfeito. Mando o endereço já.<span class="ui-balao-rodape">16:42</span></p>
+              <p class="ui-balao ui-balao--pessoa" data-passo><span class="ui-balao-autor">Caio</span>Combinado. Já deixei agendado aqui.<span class="ui-balao-rodape">16:42 <svg class="ui-icone" aria-hidden="true"><use href="#ui-i-visto"/></svg></span></p>
+            </div>
+            <div class="ui-campo"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-clipe"/></svg><span class="ui-campo-texto eh-dica">Mensagem</span><span class="ui-campo-enviar"><svg class="ui-icone" aria-hidden="true"><use href="#ui-i-enviar"/></svg></span></div>
+          </div>
+          <figcaption class="ui-legenda">Exemplo ilustrativo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="preco" id="preco" data-rascunho-preco>
+    <div class="contem">
+      <p class="rotulo" data-cine="surgir">Preço</p>
+      <h2 class="grande" data-cine="texto">Um plano de base. <span class="acento">Mais só o que faltar.</span></h2>
+      <p class="preco-aviso" data-cine="surgir">Valores em proposta. Ainda não estão à venda.</p>
+      <div class="preco-corpo">
+        <div>
+          <h3 class="rotulo">Plano base, por mês</h3>
+          <ul class="planos" data-cine="cascata" data-cine-passo="160">
+            <li><p class="plano-nome">Essencial</p><p class="plano-creditos">2.000 créditos de IA</p><p class="plano-valor"><span class="moeda">R$</span> <span data-cine="numero" data-ate="197">197</span></p></li>
+            <li><p class="plano-nome">Pro</p><p class="plano-creditos">5.000 créditos de IA</p><p class="plano-valor"><span class="moeda">R$</span> <span data-cine="numero" data-ate="247">247</span></p></li>
+            <li><p class="plano-nome">Equipe</p><p class="plano-creditos">12.500 créditos de IA</p><p class="plano-valor"><span class="moeda">R$</span> <span data-cine="numero" data-ate="697">697</span></p></li>
+          </ul>
+          <p class="preco-anual">No anual, você paga 6 meses e leva 12.</p>
+          <button type="button" class="btn btn-primario" data-abrir-demo data-cine="ima">Pedir demonstração</button>
+        </div>
+        <div class="adicionais">
+          <h3 class="rotulo">Adicionais, se precisar</h3>
+          <p class="adicional-nome">Mais um número de WhatsApp</p>
+          <p class="adicional-valor">R$ <span data-cine="numero" data-ate="29.90">29,90</span> <span class="periodo">por mês</span></p>
+          <p class="adicional-nome">Créditos avulsos</p>
+          <ul class="fios" data-cine="cascata" data-cine-passo="110">
+            <li><span>1.000</span><span>R$ 39,90</span></li>
+            <li><span>3.000</span><span>R$ 89,90</span></li>
+            <li><span>10.000</span><span>R$ 199,90</span></li>
+          </ul>
+          <p class="t-apoio t-suave">Cada uso da IA gasta créditos, e o saldo fica no topo da tela. Se a IA não entregar, o crédito volta. Se o saldo acabar, a conversa passa para a equipe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="perguntas" id="perguntas" data-tema="claro">
+    <div class="contem">
+      <h2 class="grande" data-cine="texto">Antes de confiar, <span class="acento">pergunte.</span></h2>
+      <div class="perguntas-lista" data-cine="cascata" data-cine-passo="60">
+        <details class="pergunta" open><summary>Preciso trocar o número da empresa?</summary><div>Não. Você conecta o número que já usa, por QR code ou código. A conexão é feita por um serviço que não é o oficial, e o WhatsApp pode bloquear um número por mau uso. Por isso as mensagens automáticas saem aos poucos e com limite por dia.</div></details>
+        <details class="pergunta"><summary>A IA vai responder sozinha?</summary><div>Só se você ligar. Também dá para usar a IA apenas como rascunho: ela sugere, e a pessoa da equipe decide o que enviar. Em qualquer conversa há um botão para pausar.</div></details>
+        <details class="pergunta"><summary>E se ela não souber a resposta?</summary><div>Ela chama a equipe e guarda a pergunta para você completar a base de conhecimento. A IA pode errar, como qualquer pessoa. Marcar a resposta como boa ou corrigir ensina o que vale para as próximas.</div></details>
+        <details class="pergunta"><summary>Os dados da minha empresa ficam misturados com os de outras?</summary><div>Não. Os dados de cada empresa ficam separados. Dentro da sua, papéis e permissões definem o que cada pessoa vê e faz.</div></details>
+        <details class="pergunta"><summary>Consigo levar meus dados embora?</summary><div>Sim. Você baixa uma cópia completa dos dados quando precisar, e a lista de clientes também sai em planilha.</div></details>
+        <details class="pergunta"><summary>Como o acesso é protegido?</summary><div>Com verificação em duas etapas e um registro de quem mudou o quê, guardado por 1 ano. Se um preço ou uma regra mudou, você descobre quem foi e quando.</div></details>
+        <details class="pergunta"><summary>O que vai para a OpenAI?</summary><div>Quando a IA é usada, trechos da conversa vão para a OpenAI, que gera a resposta. Vale contar isso aos seus clientes no aviso de privacidade da sua empresa.</div></details>
+        <details class="pergunta"><summary>O SETZ atende outros canais?</summary><div>As conversas são só de WhatsApp. De fora, ele recebe leads de formulários da Meta, Google, TikTok e landing pages, e a conversa segue no WhatsApp.</div></details>
+        <details class="pergunta"><summary>Como eu começo?</summary><div>Pela demonstração. Não há cadastro sozinho: cada empresa é criada pela equipe do SETZ, que mostra o sistema antes.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fecho cine-cena">
+    <div data-cine="luz" data-cine-cor="violet" aria-hidden="true"></div>
+    <div class="contem">
+      <h2 class="gigante" data-cine="texto">Deixe o telefone. <span class="acento">A gente chama você.</span></h2>
+      <p class="heroi-apoio" data-cine="surgir">A equipe do SETZ mostra o sistema com a rotina da sua empresa.</p>
+      <form class="barra-tel" data-abrir-demo data-telefone-de="#telefone-fecho">
+        <label class="so-leitor" for="telefone-fecho">Seu telefone com DDD</label>
+        <input id="telefone-fecho" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="25" placeholder="(00) 00000-0000">
+        <button type="submit" class="btn btn-primario" data-cine="ima">Pedir demonstração</button>
+      </form>
+      <a class="btn btn-claro" data-whatsapp hidden>Falar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contem">
+    <img src="../assets/logos/SETZ_Logo_Principal_Mist-Lime_v1.2.svg" alt="SETZ" width="132" height="28">
+    <nav aria-label="Rodapé"><a href="../privacidade/">Privacidade</a><a href="https://setz-principal.vercel.app/termos">Termos</a><a data-entrar href="https://setz-principal.vercel.app">Entrar</a></nav>
+    <p class="t-apoio t-suave">As telas marcadas como exemplo ilustrativo usam dados fictícios.</p>
+  </div>
+</footer>
+</body>
+</html>

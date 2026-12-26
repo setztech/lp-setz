@@ -1,0 +1,68 @@
+/* Página de comparação das oito landing pages. */
+
+.topo { padding-top: var(--e-32); }
+.topo img { width: 128px; }
+.intro { padding-block: var(--e-48); }
+.intro p { max-width: 56ch; margin-top: var(--e-12); }
+
+.fileira { padding-block: var(--e-32) var(--e-48); border-top: 1px solid var(--borda); }
+.grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--e-48) var(--e-24);
+  margin-top: var(--e-24);
+}
+@media (max-width: 1023px) { .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .grade { grid-template-columns: minmax(0, 1fr); } }
+
+.item { display: flex; flex-direction: column; align-items: flex-start; }
+
+.quadro {
+  --escala: .23;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--e-16);
+  overflow: hidden;
+  outline: 1px solid var(--borda);
+  transition: outline-color var(--tempo) var(--curva);
+}
+.quadro iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  transform: scale(var(--escala));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.cobre { position: absolute; inset: 0; }
+
+.modelo { margin-top: var(--e-4); }
+.linha { margin-top: var(--e-8); margin-bottom: var(--e-8); }
+.abrir {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--primaria);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .quadro:hover { outline-color: var(--primaria); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quadro { transition: none; }
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-8) var(--e-32);
+  padding-block: var(--e-24) var(--e-48);
+  border-top: 1px solid var(--borda);
+}
+.rodape a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -1,0 +1,432 @@
+/* SETZ: camada de cinema (par de assets/cinema.js). Documentação viva: cinema/index.html.
+
+   Regras deste arquivo
+   - Nada aqui esconde conteúdo sozinho. Estado inicial de animação é o JavaScript que põe; o que depende
+     dele vem atrás de .cine-pronto (movimento ligado) ou .cine-reduzido (movimento reduzido), classes
+     que cinema.js põe no <html>. Sem JavaScript, cada peça cai num desenho estático e completo.
+   - Classes com prefixo cine-. Cores só pelos tokens da marca, com o valor literal de reserva.
+   - Já traz o que o lenis.css traria; não precisa carregar os dois.
+
+   Peças que a página escreve
+     .cine-cena             seção com luz de fundo: position relative + isolamento
+     .cine-camera-quadro    moldura da foto da câmera        .cine-camera-titulo  título ao lado
+     .cine-focos            <ol> dos focos da câmera
+     .cine-trilho-pista     fila de telas do trilho
+     .cine-faixa-lista      <ul> do marquee
+     .cine-ima-rotulo       texto do botão com ímã
+   Variáveis: --cine-nav (altura da navegação fixa, medida pelo JS), --cine-cor (cor da luz). */
+
+:root {
+  --cine-nav: 0px;
+  --cine-lime: var(--setz-lime, #C6F04A);
+  --cine-carbon: var(--setz-carbon, #101114);
+  --cine-mist: var(--setz-mist, #EEF0F2);
+  --cine-linha: color-mix(in srgb, var(--cine-mist) 11%, transparent);
+}
+
+/* ---------- Rolagem suave (Lenis) ---------- */
+
+html.lenis,
+html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.cine-pronto { scroll-padding-top: calc(var(--cine-nav) + 16px); }
+
+.cine-so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Barra de progresso e grão ---------- */
+
+.cine-progresso {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  height: 2px;
+  background: var(--cine-lime);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+body[data-cine-grao]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Luz de palco ---------- */
+
+.cine-cena { position: relative; isolation: isolate; }
+
+[data-cine~="luz"] {
+  --cine-cor: var(--cine-lime);
+  --cine-lx: 0;
+  --cine-ly: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-cine~="luz"][data-cine-cor="electric"] { --cine-cor: var(--setz-electric, #2547E8); }
+[data-cine~="luz"][data-cine-cor="violet"] { --cine-cor: var(--setz-violet, #5F31C4); }
+
+[data-cine~="luz"]::before,
+[data-cine~="luz"]::after {
+  content: "";
+  position: absolute;
+  translate: calc(var(--cine-lx) * 1px) calc(var(--cine-ly) * 1px);
+}
+/* Feixes: cones finos que descem do alto, apagando para baixo. */
+[data-cine~="luz"]::before {
+  inset: -10% -20% 0;
+  background: conic-gradient(
+    from 150deg at 50% -6%,
+    transparent 0deg,
+    color-mix(in srgb, var(--cine-cor) 20%, transparent) 9deg,
+    transparent 18deg,
+    color-mix(in srgb, var(--cine-cor) 12%, transparent) 26deg,
+    color-mix(in srgb, var(--cine-cor) 26%, transparent) 31deg,
+    transparent 40deg,
+    color-mix(in srgb, var(--cine-cor) 14%, transparent) 49deg,
+    transparent 60deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 0%, black 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse 62% 78% at 50% 0%, black 8%, transparent 72%);
+  transform-origin: 50% 0;
+}
+/* Aurora: manchas largas e baixas, com um toque das outras cores da marca. */
+[data-cine~="luz"]::after {
+  inset: -10% -10% 20%;
+  translate: calc(var(--cine-lx) * -0.6px) calc(var(--cine-ly) * -0.6px);
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 4%, color-mix(in srgb, var(--cine-cor) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 14% 22%, color-mix(in srgb, var(--setz-violet, #5F31C4) 26%, transparent), transparent 70%),
+    radial-gradient(ellipse 34% 32% at 88% 26%, color-mix(in srgb, var(--setz-electric, #2547E8) 24%, transparent), transparent 70%);
+}
+.cine-pronto [data-cine~="luz"]::before { animation: cine-respirar 11s ease-in-out infinite alternate; }
+.cine-pronto [data-cine~="luz"]::after { animation: cine-respirar 15s ease-in-out -4s infinite alternate-reverse; }
+.cine-pronto .cine-luz--fora::before,
+.cine-pronto .cine-luz--fora::after { animation-play-state: paused; }
+
+@keyframes cine-respirar {
+  from { opacity: 0.62; scale: 1; }
+  to { opacity: 1; scale: 1.06; }
+}
+
+/* ---------- Palco 3D ---------- */
+
+.cine-palco { position: relative; isolation: isolate; }
+.cine-palco-tela {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 48px 120px -32px rgb(0 0 0 / 0.75), 0 0 0 1px var(--cine-linha);
+}
+.cine-halo {
+  position: absolute;
+  inset: -14% -6% 6%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 46% at 50% 38%, color-mix(in srgb, var(--cine-lime) 26%, transparent), transparent 72%),
+    radial-gradient(ellipse 40% 44% at 22% 56%, color-mix(in srgb, var(--setz-electric, #2547E8) 30%, transparent), transparent 72%),
+    radial-gradient(ellipse 40% 44% at 80% 60%, color-mix(in srgb, var(--setz-violet, #5F31C4) 30%, transparent), transparent 72%);
+  filter: blur(36px);
+}
+.cine-reflexo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    color-mix(in srgb, var(--cine-mist) 7%, transparent) 38%,
+    color-mix(in srgb, var(--cine-mist) 17%, transparent) 50%,
+    color-mix(in srgb, var(--cine-mist) 7%, transparent) 62%,
+    transparent 100%
+  );
+}
+
+/* ---------- Câmera com zoom ---------- */
+
+.cine-camera-quadro {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--cine-linha);
+  border-radius: 12px;
+  background: #1B1D22;
+}
+.cine-camera-quadro img { display: block; width: 100%; max-width: none; height: auto; }
+.cine-focos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cine-focos h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+.cine-focos p { margin-top: 8px; color: var(--texto-2, #B8BEC8); }
+
+/* Presa, no computador: foto à esquerda, legenda que troca à direita. */
+.cine-pronto .cine-camera--viva {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(240px, 1fr);
+  grid-template-areas: "quadro titulo" "quadro focos" "quadro contador";
+  align-content: center;
+  column-gap: clamp(32px, 5vw, 80px);
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--cine-nav) + 24px) max(24px, calc((100vw - 1280px) / 2)) 24px;
+}
+.cine-pronto .cine-camera--viva .cine-camera-quadro {
+  grid-area: quadro;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, calc((100svh - var(--cine-nav) - 88px) * var(--cine-prop, 1.5)));
+}
+.cine-pronto .cine-camera--viva .cine-camera-titulo { grid-area: titulo; align-self: end; margin-bottom: 40px; }
+.cine-pronto .cine-camera--viva .cine-focos { grid-area: focos; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.cine-pronto .cine-camera--viva .cine-focos > li { grid-area: 1 / 1; }
+.cine-pronto .cine-camera--viva .cine-focos h3 { font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.015em; }
+
+.cine-camera-sombra,
+.cine-camera-anel,
+.cine-camera-janela { position: absolute; inset: 0; pointer-events: none; }
+.cine-camera-sombra { background: var(--cine-carbon); }
+.cine-camera-anel {
+  background: var(--cine-lime);
+  clip-path: inset(
+    calc(var(--cine-t, 0) * 1% - 1.5px) calc(var(--cine-r, 0) * 1% - 1.5px)
+    calc(var(--cine-b, 0) * 1% - 1.5px) calc(var(--cine-l, 0) * 1% - 1.5px) round 11.5px
+  );
+}
+.cine-camera-janela {
+  clip-path: inset(
+    calc(var(--cine-t, 0) * 1%) calc(var(--cine-r, 0) * 1%)
+    calc(var(--cine-b, 0) * 1%) calc(var(--cine-l, 0) * 1%) round 10px
+  );
+}
+.cine-camera-janela > img { position: absolute; top: 0; left: 0; }
+
+.cine-camera-contador {
+  grid-area: contador;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  color: var(--texto-2, #B8BEC8);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.cine-camera-atual { color: var(--texto, #EEF0F2); font-weight: 600; margin-right: -16px; }
+.cine-camera-barra { flex: 1; max-width: 160px; height: 2px; overflow: hidden; background: var(--cine-linha); }
+.cine-camera-enchimento { display: block; height: 100%; background: var(--cine-lime); }
+
+/* No celular: um recorte ampliado da foto por foco, com a legenda embaixo. */
+.cine-pronto .cine-camera--serie .cine-focos { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.cine-recorte {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--cine-linha);
+  border-radius: 12px;
+  background: #1B1D22;
+}
+.cine-recorte > img { display: block; width: 100%; max-width: none; height: auto; transform-origin: 0 0; }
+
+/* ---------- Texto ---------- */
+
+/* A máscara de linha corta rente: a folga embaixo salva o rabo das letras (g, ç, vírgula). */
+.cine-linha-mask,
+.cine-palavra-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+/* ---------- Números (odômetro) ---------- */
+
+.cine-odometro {
+  display: inline-flex;
+  vertical-align: bottom;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+/* A folga deixa a curva do 8 e do 0 (e dígito com letter-spacing negativo) passar da caixa sem corte.
+   A margem negativa devolve o espaço: a largura do número e a linha de base não mudam. */
+.cine-digito {
+  display: block;
+  box-sizing: content-box;
+  height: var(--cine-lh, 1.2em);
+  /* Folga só nos lados: folga vertical deixaria aparecer o dígito vizinho da fita. */
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  overflow: hidden;
+  overflow: clip;
+}
+.cine-digito-fita { display: block; }
+.cine-digito-fita > span,
+.cine-odometro-fixo { display: block; height: var(--cine-lh, 1.2em); }
+
+/* ---------- Inclinação e holofote ---------- */
+
+.cine-brilho {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    560px circle at var(--cine-bx, 50%) var(--cine-by, 50%),
+    color-mix(in srgb, var(--cine-mist) 13%, transparent),
+    transparent 62%
+  );
+}
+
+.cine-pronto [data-cine~="holofote"] > * { position: relative; isolation: isolate; }
+.cine-pronto [data-cine~="holofote"] > *::before,
+.cine-pronto [data-cine~="holofote"] > *::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* Borda: o gradiente só aparece na faixa de 1 px, por máscara. */
+.cine-pronto [data-cine~="holofote"] > *::before {
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--cine-mx, -999px) var(--cine-my, -999px),
+    var(--cine-lime),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+}
+.cine-pronto [data-cine~="holofote"] > *::after {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    460px circle at var(--cine-mx, -999px) var(--cine-my, -999px),
+    color-mix(in srgb, var(--cine-lime) 9%, transparent),
+    transparent 65%
+  );
+}
+.cine-pronto .cine-holofote--ativo > *::before,
+.cine-pronto .cine-holofote--ativo > *::after { opacity: 1; }
+
+/* ---------- Trilho horizontal ---------- */
+
+/* Sem JavaScript, no celular e com movimento reduzido: carrossel nativo, sem rolagem lateral da página. */
+[data-cine~="trilho"] { position: relative; overflow: clip; }
+/* O seletor com o atributo ganha do "ul[class] { padding: 0 }" do base.css. */
+[data-cine~="trilho"] .cine-trilho-pista {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 32px);
+  margin: 0;
+  padding: 0 clamp(16px, 5vw, 24px);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.cine-trilho-pista::-webkit-scrollbar { height: 0; }
+.cine-trilho-pista > * { flex: 0 0 min(84vw, 720px); min-width: 0; scroll-snap-align: center; }
+
+.cine-pronto .cine-trilho--vivo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--cine-nav) + 16px);
+  padding-bottom: 24px;
+}
+.cine-pronto .cine-trilho--vivo .cine-trilho-pista {
+  width: max-content;
+  padding-inline: max(24px, calc((100vw - 1280px) / 2));
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.cine-pronto .cine-trilho--vivo .cine-trilho-pista > * {
+  flex-basis: min(60vw, 880px, calc((100svh - var(--cine-nav) - 300px) * 1.55));
+}
+
+/* ---------- Pilha ---------- */
+
+[data-cine~="pilha"] { display: grid; gap: 24px; }
+.cine-pronto .cine-pilha--viva { gap: 14vh; padding-bottom: 6vh; }
+.cine-pronto .cine-pilha--viva > * { position: sticky; }
+
+/* ---------- Faixa (marquee) ---------- */
+
+[data-cine~="faixa"] { display: flex; flex-wrap: wrap; }
+.cine-faixa-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cine-pronto .cine-faixa--viva {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.cine-pronto .cine-faixa--viva .cine-faixa-lista { flex: none; flex-wrap: nowrap; padding-right: 48px; white-space: nowrap; }
+
+/* ---------- Troca de tela ---------- */
+
+[data-cine~="telas"] { display: grid; gap: 16px; }
+.cine-pronto [data-cine~="telas"],
+.cine-reduzido [data-cine~="telas"] { gap: 0; }
+.cine-pronto [data-cine~="telas"] > *,
+.cine-reduzido [data-cine~="telas"] > * { grid-area: 1 / 1; min-width: 0; }
+
+/* ---------- Sem movimento ---------- */
+
+/* Modo reduzido forçado por ?cine=reduzido: o mesmo corte que o base.css faz pela media query. */
+.cine-reduzido *,
+.cine-reduzido *::before,
+.cine-reduzido *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cine~="luz"]::before,
+  [data-cine~="luz"]::after { animation: none; }
+}
+@media print {
+  body[data-cine-grao]::after { content: none; }
+  .cine-progresso { position: static; }
+}
